@@ -9,7 +9,7 @@ The source for the Powerbuilder application from Assembla was marked at 6.2.6; t
 The 6.2.2 release was associated with Mod Level 201.3. We have avoided Mod Level 201, and assume a start from Mod Level 200.3 which was associated with 6.1.1. A combined installer is available which allows installation of a new database at this level:
 <code> https://sourceforge.net/projects/encounterpro-os/files/Combined%20Installer/6.1.1/ </code>
 
-When you install 7.0.1.0, it is therefore assumed you are starting at Mod Level 200. A new Mod Level 201 is supplied with the installer, which is basically empty. The existing Mod Level 201 has been retained in source for reference. The new Mod Level 201 needs to be applied (this will occur on application startup). Then after Mod Level 201 is applied, the next application startup will require Mod Level 202. This is the Mod Level compatible with 7.0.1.0.
+When you install 7.0.1.0, it is therefore assumed you are starting at Mod Level 200. A new Mod Level 201 is supplied with the installer, which is basically empty. The existing Mod Level 201 has been retained in source for reference. The new Mod Level 201 needs to be applied (this will occur on application startup). Then after Mod Level 201 is applied, the next application startup will require Mod Level 202. Mod Level 202 is the database level compatible with 7.0.1.0.
 
 Here is a summary of the changes.
 
