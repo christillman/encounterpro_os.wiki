@@ -16,7 +16,6 @@ Here is a summary of the changes.
 1. A new icd10_code column was added to the c_Assessment_Definition table.
 
 1. Map existing assessments to their ICD10 equivalents using the original_icd_9_code column (or icd_9_code if that was null) and the ICD9 GEM. This mapped 11,197 records. There were 936 records which could not be mapped. 278 of those were not mapped because both icd_9 columns were null, and the rest were not mappable using the GEM.
-
 Of the ones that were mapped, there are multiple assessments mapping to a given icd10_code. I think this is to be expected given the differences between ICD9 and ICD10.
 
 1. On these mapped records, if there was no existing long_description (which was true of most of them), long_description was populated with the ICD10 description.
