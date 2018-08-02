@@ -23,13 +23,11 @@ Of the ones that were mapped, there are multiple assessments mapping to a given 
 1. Next, records were added from the ICD10 table which were not mapped to existing assessments. These have assessment ids beginning with "ICD", and there were 64,240 of them. Description and long_description are the same when the ICD10 description is less than 80 characters long. In cases where it is longer, then the description is truncated and "..." added at the end. There were 29,186 truncations.
 
 1. The assessment_types of the added records were set to SICK unless particular terms were found in the description, or unless it was within the OB sections of ICD10. Here is the logic.  
-<pre>
-	CASE WHEN icd10_code like 'O%' or icd10_code like 'P%' THEN 'OB'
+<code>CASE WHEN icd10_code like 'O%' or icd10_code like 'P%' THEN 'OB'
 		WHEN descr like '%allergy%' THEN 'ALLERGY' 
 		WHEN descr like '%Family History%' THEN 'FAMILY'
 		WHEN descr like '%History%' THEN 'PROBLEM'
-		ELSE 'SICK' END
-</pre>
+		ELSE 'SICK' END</code>
 
 1. Risk levels and acuteness for the added assessments were set according to the appearance of certain letter sequences within the description text.
 
