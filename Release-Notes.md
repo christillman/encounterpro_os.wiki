@@ -11,9 +11,9 @@ The 6.2.2 release was associated with Mod Level 201.3. We have avoided Mod Level
 
 When you install 7.0.1.0, it is therefore you are assumed to be starting at Mod Level 200. A new Mod Level 201 is supplied with the installer, which is basically empty. The existing Mod Level 201 has been retained in source for reference. The new Mod Level 201 needs to be applied (this will occur on application startup). Then after Mod Level 201 is applied, the next application startup will require Mod Level 202. This is the Mod Level compatible with 7.0.1.0.
 
-Here is the approach I took.
+Here is a summary of the changes.
 
-1. icd10_code column was added to the c_Assessmetn_Definition table.
+1. A new icd10_code column was added to the c_Assessment_Definition table.
 
 1. Map existing assessments to their ICD10 equivalents using the original_icd_9_code column (or icd_9_code if that was null) and the ICD9 GEM. This mapped 11,197 records. There were 936 records which could not be mapped. 278 of those were not mapped because both icd_9 columns were null, and the rest were not mappable using the GEM.
 
@@ -23,7 +23,7 @@ Of the ones that were mapped, there are multiple assessments mapping to a given 
 
 1. Next, records were added from the ICD10 table which were not mapped to existing assessments. These have assessment ids beginning with "ICD", and there were 64,240 of them. Description and long_description are the same when the ICD10 description is less than 80 characters long. In cases where it is longer, then the description is truncated and "..." added at the end. There were 29,186 truncations.
 
-The assessment_types of the added records were set to SICK unless I found particular terms in the description, or unless it was within the OB sections of ICD10. Here is the logic.
+1. The assessment_types of the added records were set to SICK unless particular terms were found in the description, or unless it was within the OB sections of ICD10. Here is the logic.
 <pre>
 	CASE WHEN icd10_code like 'O%' or icd10_code like 'P%' THEN 'OB'
 		WHEN descr like '%allergy%' THEN 'ALLERGY' 
@@ -32,7 +32,7 @@ The assessment_types of the added records were set to SICK unless I found partic
 		ELSE 'SICK' END
 </pre>
 
-1. Risk levels and acuteness for the added assessments were set according to the appearance of certain terms within the description text.
+1. Risk levels and acuteness for the added assessments were set according to the appearance of certain letter sequences within the description text.
 
 1. Two new columns in the c_Assessment_Category table  
     1. icd10_start varchar(3)   
