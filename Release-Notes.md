@@ -1,4 +1,4 @@
-## Release 7.0.2.0: i18n  3 Aug 2018 (planned)
+## Release 7.0.2.0: i18n (planned)
 
 ### Database Changes
 
