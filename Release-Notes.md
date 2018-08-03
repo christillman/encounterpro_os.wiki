@@ -1,4 +1,14 @@
-## Release 7.0.1.0: ICD10 (incomplete)
+## Release 7.0.2.0: i18n  3 Aug 2018 (planned)
+
+### Database Changes
+
+### Application Changes
+
+
+## Release 7.0.1.1: ICD10 bug fix (planned)
+
+
+## Release 7.0.1.0: ICD10  3 Aug 2018
 
 We started from existing EncounterPro-OS version 6.1.1, which seemed to be the last complete production release.
 
