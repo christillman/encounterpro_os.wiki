@@ -1,11 +1,29 @@
-## Release 7.0.2.0: i18n (planned)
+
+## Release 7.0.2.1: ICD10 bug fix (planned)
+
+## Release 7.0.2.0: i18n 21 Aug 2018
+
+The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations regarding ID documents and locality designations.
+
+In addition, behind the scenes the beginnings of RXNORM incorporation are occurring.
 
 ### Database Changes
 
+1. A new table c_List_Item was added and populated. This contains the added lists for Countries, Id Document types, and Locality types.
+
+1. A new table p_Patient_List_Item was added to record the country, id document type and number, and locality entries for each patient. The address_1 column in p_Patient was also widened to 80 characters.
+
+1. A default was added to the o_Service table to automatically populate the id column with the default newid().
+
+1. New tables c_Drug_Brand, c_Drug_Brand_Ingredient, c_Drug_Generic, and c_Drug_Generic_Ingredient were added to record the RXNORM names and concept identifiers for each drug in the RXNORM prescribable database. These will be used to match with drugs currently in c_Drug_Definition. 
+
+1. New tables c_Drug_Interaction and c_Drug_Interaction_Class were added to record the drugs involved in interactions as prescribed by the U.S. Office of the National Coordinator for Health Information Technology (ONC). These reflect the high priority and non-interruptive tables from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3422823/ and  https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3628052/ . They are not yet operational within the application.
+
+1. The ICD10-2019 table was imported, which is effective October 2018. Resultant changes to the application data will occur in a subsequent release.
+
+
 ### Application Changes
 
-
-## Release 7.0.1.1: ICD10 bug fix (planned)
 
 
 ## Release 7.0.1.0: ICD10  3 Aug 2018
