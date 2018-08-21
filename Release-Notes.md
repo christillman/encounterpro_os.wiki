@@ -3,7 +3,7 @@
 
 ## Release 7.0.2.0: i18n 21 Aug 2018
 
-The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations regarding ID documents and locality designations.
+The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations, including use within the U.S., regarding ID documents and locality designations.
 
 In addition, behind the scenes the beginnings of RXNORM incorporation are occurring.
 
