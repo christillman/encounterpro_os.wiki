@@ -1,4 +1,4 @@
-## Welcome to the encounter_pro_os wiki!
+## Welcome to the encounterpro_os wiki!
 
 ***
 
