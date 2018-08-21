@@ -1,5 +1,5 @@
 
-## Release 7.0.2.1: ICD10 bug fix (planned)
+## Release 7.0.2.1: ICD10 / i18n bug fixes (planned)
 
 ## Release 7.0.2.0: i18n 21 Aug 2018
 
@@ -15,16 +15,84 @@ In addition, behind the scenes the beginnings of RXNORM incorporation are occurr
 
 1. A default was added to the o_Service table to automatically populate the id column with the default newid().
 
-1. New tables c_Drug_Brand, c_Drug_Brand_Ingredient, c_Drug_Generic, and c_Drug_Generic_Ingredient were added to record the RXNORM names and concept identifiers for each drug in the RXNORM prescribable database. These will be used to match with drugs currently in c_Drug_Definition. 
+1. New tables c_Drug_Brand, c_Drug_Brand_Ingredient, c_Drug_Generic, and c_Drug_Generic_Ingredient were added to record the RXNORM names and concept identifiers for each drug in the RXNORM prescribable database. These will be used to match with drugs currently in c_Drug_Definition. In this release, the c_Drug_Definition generic names were updated to match the RXNORM names, making use of the Tall Man synonyms where available. More than 3,400 brand name drugs and more than 7,600 generic drugs were added into drug_definition which did not match existing brand or generic names. These can be identified by their drug_id, which starts with "RXNB" or "RXNG". RXNORM also contains information on U.S. controlled substance drugs, so the controlled substance flag in c_Drug_Definition was updated for the current Class II and Class III drugs.
 
 1. New tables c_Drug_Interaction and c_Drug_Interaction_Class were added to record the drugs involved in interactions as prescribed by the U.S. Office of the National Coordinator for Health Information Technology (ONC). These reflect the high priority and non-interruptive tables from https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3422823/ and  https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3628052/ . They are not yet operational within the application.
+
+1. Assessment categories were changed to reflect the major divisions within the ICD10 Z series. These categories were assigned within the c_Assessment_Definition table by referencing the first three digits of the associated ICD10 code. Assessment types were reassigned as necessary to reflect the categories.
 
 1. The ICD10-2019 table was imported, which is effective October 2018. Resultant changes to the application data will occur in a subsequent release.
 
 
 ### Application Changes
 
+1. The existing html Help files were compiled into a Windows chm Help file. Application help buttons were redirected to open this file rather than the defunct website.
 
+1. Configuration lines were added under "Content - Tables and Picklists" for Countries, ID document types, and Locality types. A new screen is used to select the items from these lists which are to be active within the application. 
+
+1. The New Patient and Patient Data screens were revised to reflect the Country, ID document type, and Locality type configurations. Validation was added to ensure several of the fields are filled by the entry person. The permissions to edit name, birthdate and sex are now restricted to the super user to prevent entry personnel re-using patient records instead of creating new ones.
+
+1. The Patient search widget was revised to accommodate the new document types within the search criteria.
+
+
+Here are selected messages from the commit log (reverse chronological order).
+
+<pre>
+Upload PBL with wsclient 170 PBX
+Add help file (CHM) index
+New version & mod level
+Make it re-entrant, remove excess AANEW categories
+Correct using Suppress = 'N' / 'O'
+Rerun Drug table initialization with suppress = 'N'
+Re-add PBDOM 170 version, avoid initialization error in w_main when upgrade has succeeded
+Add project for upgradescript utility
+Upload XML PBL containing PBDOM170.pbx objects
+Version change for release 7.0.2.0 Mod level 203
+Fix Load Schema so it can report the filename in the message
+Schema changes for Mod Level 203
+DML changes for Mod Level 203
+Now setting is_single_ingredient to 0 not null
+Procedure needed for RxNorm initial table population
+Convenience procedure for checking assessment usage
+Remove dbmaint and server from the workspace, not currently active projects
+Make list_item_id optional, not currently used in application
+Limit of 6 localities when creating new ones, too.
+Import ICD10-2019 codes table
+Restrict editing of name, birthdate, and sex in this window to Super User.
+Eliminate list_item_id; list_item must be unique so can serve as the key
+Correct previous release with missing permission
+Revise search to support internationalized id document searching
+New table to support internationalized id documents and localities
+Remove unused id column from c_Patient_Progress for efficiency
+Use new standardized method sp_get_char_key for new key generation
+Add parameters for international id document search support
+Rearrange window and add fields to support international usage, retaining USA usage by specifying the gnv_app.locale variable.
+Move the null check into modify_property, extract common function for use with both w_edit_patient and w_patient_data
+New glue functions for w_patient_data list_elements
+Use sort_sequence to determine the order list items are displayed, limit selection to 6 for Locality, use list_element rather than list_element_id
+Refactoring, remove duplicate f_set_screen, support global removal
+Separate concerns by extracting login screen action to f_login, this is now only to set the room to the viewed_room
+Eliminate shutting down and secure_computer globals (substitute local lookups)
+Add nodes to content tree to edit localities, countries, and id documents
+Working version of list selectors for countries, localities, and id documents
+Substitute f_logon and specific applicable code for f_set_screen
+Revise versioning and copyright
+Replace a couple of globals with passed parameters, fix up logout/close behaviour
+Fix up the version referencing, remove hard quits from f_check_version, update help handling to use new chm file
+Several fixes to remove embedded Microsoft urn's which aren't available, and make the help folder be the index.html rather than blank.
+Rename Undecided and AA- Undecided to xArchived
+Rework Help source files to remove references to version 5 and older v2-v4 documentation
+Fixed top level Help ... one misplaced file and one duplicate.
+Display offline chm file rather than defunct website
+Add installation of chm Help file
+Compiled HTML help into chm file
+Improve generation of char keys with sp_get_char_key. Fix u_tab_manager refreshing prior to initialization. Move string length monitoring from other event to modified. Remove unused old window w_insurance_types_edit.
+Eliminate old unused functions for generating keys
+Remove old unused incorrect w_report_definition
+Add line number updater utility
+Correct the line numbers in log messages
+Remove unused duplicate of w_edit_patient
+</pre>
 
 ## Release 7.0.1.0: ICD10  3 Aug 2018
 
