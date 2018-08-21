@@ -30,7 +30,7 @@ In addition, behind the scenes the beginnings of RXNORM incorporation are occurr
 
 1. Configuration lines were added under "Content - Tables and Picklists" for Countries, ID document types, and Locality types. A new screen is used to select the items from these lists which are to be active within the application. 
 
-1. The New Patient and Patient Data screens were revised to reflect the Country, ID document type, and Locality type configurations. Validation was added to ensure several of the fields are filled by the entry person. The permissions to edit name, birthdate and sex are now restricted to the super user to prevent entry personnel re-using patient records instead of creating new ones.
+1. The New Patient and Patient Data screens were revised to reflect the Country, ID document type, and Locality type configurations. Validation was added to make several of the fields mandatory for the entry person. The permissions to edit name, birthdate and sex (after the initial new patient entry) are now restricted to the super user to prevent entry personnel re-using existing patient records instead of creating new ones.
 
 1. The Patient search widget was revised to accommodate the new document types within the search criteria.
 
