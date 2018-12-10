@@ -1,7 +1,7 @@
 
-## Release 7.0.2.1: ICD10 / i18n bug fixes (planned)
+## Release 7.0.2.2: Reorganization of libraries 
 
-## Release 7.0.2.0: i18n 21 Aug 2018 (no public release)
+## Release 7.0.2.1: i18n 9 Sept 2018 
 
 The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations, including use within the U.S., regarding ID documents and locality designations.
 
