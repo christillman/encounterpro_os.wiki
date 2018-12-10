@@ -1,5 +1,18 @@
 
-## Release 7.0.2.2: Reorganization of libraries 
+## Release 7.0.2.2: Reorganization of libraries
+
+Internal reorganization for future maintainability and workability with PB 2017
+
+* Eliminate write-once-read-never globals
+* Refactor some globals into app instance vars
+* Smoother shutdown from context window
+* Add u_msscript to w_main to substitute for removed w_image_objects
+* Reorganization
+* Move events referencing dependent objects to w_observation_base
+* Move unused objects to unused.pbl #1
+* Add RxNav link on drug properties page
+* Call refresh() in initialize() for user edit window (failing to initialize)
+* Modify for compatibility of non-MDY datetime format strings when saving to SQL Server
 
 ## Release 7.0.2.1: i18n 9 Sept 2018 
 
