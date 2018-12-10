@@ -1,5 +1,5 @@
 
-## Release 7.0.2.2: Reorganization of libraries
+## Release 7.0.2.2: Reorganization of libraries (pending)
 
 Internal reorganization for future maintainability and workability with PB 2017
 
@@ -14,7 +14,7 @@ Internal reorganization for future maintainability and workability with PB 2017
 * Call refresh() in initialize() for user edit window (failing to initialize)
 * Modify for compatibility of non-MDY datetime format strings when saving to SQL Server
 
-## Release 7.0.2.1: i18n 9 Sept 2018 
+## Release 7.0.2.1: i18n 7 Sept 2018 
 
 The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations, including use within the U.S., regarding ID documents and locality designations.
 
