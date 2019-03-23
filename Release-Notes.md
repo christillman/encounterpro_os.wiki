@@ -7,7 +7,7 @@ Internal reorganization for future maintainability and workability with PB 2017
 
 1. Added fda_generic_available and available_strengths columns to c_drug_definition
 
-1. Added the following tables conforming to the SNOMED-CT inclusive information model proposed in 2015. Populated c_Drug_Interaction_Class and c_Drug_Interaction according to ONC high-level drug interaction list. Other tables not yet populated.
+1. Added the following tables (not yet populated) conforming to the SNOMED-CT inclusive information model proposed in 2015.
 * p_Propensity
 * p_Adverse_Reaction
 * p_Adverse_Sensitivity_Test
@@ -16,8 +16,6 @@ Internal reorganization for future maintainability and workability with PB 2017
 * c_Allergen_Drug
 * c_Adverse_Reaction_Drug_Class
 * c_Adverse_Reaction_Drug
-* c_Drug_Interaction_Class
-* c_Drug_Interaction
 
 1. Update for ICD10-2009 changes. Large amount of editing on assessments according to ICD10 diagnoses.
 
