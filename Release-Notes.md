@@ -23,22 +23,24 @@ Internal reorganization for future maintainability and workability with PB 2017
 
 1. Other minor fixes, selected log messages follow.
 
-* Improve installer workflow re: mod level files
-* Re-entrancy, and target Kenya rather than Rwanda
-* Need Dx in the source column for new assessments
-* Remove premature c_Assessment_Construction
-* Move pre-construction doc
-* Completed ICD changes for now
-* Push the completed reorganized PBLs to the server
-* Eliminate write-once-read-never globals
-* Refactor some globals into app instance vars
-* Smoother shutdown from context window
-* Add u_msscript to w_main to substitute for removed w_image_objects
-* Move events referencing dependent objects to w_observation_base
-* Move unused objects to unused.pbl #1
-* Add RxNav link on drug properties page
-* Call refresh() in initialize() for user edit window (failing to initialize)
-* Modify for compatibility of non-MDY datetime format strings when saving to SQL Server
+<pre>
+Improve installer workflow re: mod level files
+Re-entrancy, and target Kenya rather than Rwanda
+Need Dx in the source column for new assessments
+Remove premature c_Assessment_Construction
+Move pre-construction doc
+Completed ICD changes for now
+Push the completed reorganized PBLs to the server
+Eliminate write-once-read-never globals
+Refactor some globals into app instance vars
+Smoother shutdown from context window
+Add u_msscript to w_main to substitute for removed w_image_objects
+Move events referencing dependent objects to w_observation_base
+Move unused objects to unused.pbl #1
+Add RxNav link on drug properties page
+Call refresh() in initialize() for user edit window (failing to initialize)
+Modify for compatibility of non-MDY datetime format strings when saving to SQL Server
+</pre>
 
 ## Release 7.0.2.1: i18n 7 Sept 2018 
 
