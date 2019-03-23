@@ -10,12 +10,12 @@ Internal reorganization for future maintainability and workability with PB 2017
 1. Added the following tables (not yet populated) conforming to the SNOMED-CT inclusive information model proposed in 2015.
 * p_Propensity
 * p_Adverse_Reaction
+* c_Adverse_Reaction_Drug_Class
+* c_Adverse_Reaction_Drug
 * p_Adverse_Sensitivity_Test
 * c_Allergen
 * c_Allergen_Drug_Class
 * c_Allergen_Drug
-* c_Adverse_Reaction_Drug_Class
-* c_Adverse_Reaction_Drug
 
 1. Update for ICD10-2009 changes. Large amount of editing on assessments according to ICD10 diagnoses.
 
