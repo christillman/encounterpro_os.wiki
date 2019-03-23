@@ -1,13 +1,39 @@
 
-## Release 7.0.2.2: Reorganization of libraries (pending)
+## Release 7.0.3: Reorganization of libraries, correction of ICD data 23/3/2019
 
 Internal reorganization for future maintainability and workability with PB 2017
 
+### Database Changes (Mod Level 204)
+
+1. Added fda_generic_available and available_strengths columns to c_drug_definition
+
+1. Added the following tables conforming to the SNOMED-CT inclusive information model proposed in 2015. Populated c_Drug_Interaction_Class and c_Drug_Interaction according to ONC high-level drug interaction list. Other tables not yet populated.
+* p_Propensity
+* p_Adverse_Reaction
+* p_Adverse_Sensitivity_Test
+* c_Allergen
+* c_Allergen_Drug_Class
+* c_Allergen_Drug
+* c_Adverse_Reaction_Drug_Class
+* c_Adverse_Reaction_Drug
+* c_Drug_Interaction_Class
+* c_Drug_Interaction
+
+1. Update for ICD10-2009 changes. Large amount of editing on assessments according to ICD10 diagnoses.
+
+1. Other minor fixes, selected log messages follow.
+
+* Improve installer workflow re: mod level files
+* Re-entrancy, and target Kenya rather than Rwanda
+* Need Dx in the source column for new assessments
+* Remove premature c_Assessment_Construction
+* Move pre-construction doc
+* Completed ICD changes for now
+* Push the completed reorganized PBLs to the server
 * Eliminate write-once-read-never globals
 * Refactor some globals into app instance vars
 * Smoother shutdown from context window
 * Add u_msscript to w_main to substitute for removed w_image_objects
-* Reorganization
 * Move events referencing dependent objects to w_observation_base
 * Move unused objects to unused.pbl #1
 * Add RxNav link on drug properties page
