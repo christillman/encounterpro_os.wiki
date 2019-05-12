@@ -9,7 +9,6 @@
 
 1. Correct sp_assessment_search to show all ALLERGY assessments
 1. Reference original ICD10-CM description for billing (255 char)
-1. Add c_Assessment_Parsed and c_Assessment_Phrase to aid assessment searching
 1. Increase log message width to 1000
 1. Correct ICD2019 mismatch in c_Assessment_Definition
 1. Revisions from 2019-04-27 New assessments Revisions.ods
