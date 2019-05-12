@@ -1,4 +1,21 @@
 
+## Release 7.0.3.1: Bug fixes 12/5/2019
+
+1. Re-import dynamically instantiated u_param and u_component objects
+1. Reference original ICD10-CM description for billing (255 char)
+1. Add assessment search by list for evaluation 
+
+### Database Changes (Mod Level 205)
+
+1. Correct sp_assessment_search to show all ALLERGY assessments
+1. Reference original ICD10-CM description for billing (255 char)
+1. Add c_Assessment_Parsed and c_Assessment_Phrase to aid assessment searching
+1. Increase log message width to 1000
+1. Correct ICD2019 mismatch in c_Assessment_Definition
+1. Revisions from 2019-04-27 New assessments Revisions.ods
+1. Remove char(160) (&nbsp;) characters copy/pasted from web page into Excel, from assessment ICD codes and descriptions
+1. Set 'Assessments ICD' in c_Database_System to 'ICD10-CM' (was 'Rwanda')
+
 ## Release 7.0.3: Reorganization of libraries, correction of ICD data 23/3/2019
 
 Internal reorganization for future maintainability and workability with PB 2017
