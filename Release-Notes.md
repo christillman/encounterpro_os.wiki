@@ -1,4 +1,18 @@
 
+## Release 7.0.3.2: Rejigger Assessments pick
+
+1. Move Search by Description and ICD Code to bottom of assessments pick window
+1. Redo assessment search by list to work within the same page, and respect specialty / assessment type
+1. Withhold Prescription Drugs button if not user.certified (Can prescribe)
+
+### Database Changes (Mod Level 205)
+
+1. Add common assessments by specialty from http://icdcodelookup.com (thanks!)
+1. Add other assessments with same icd code as existing common assessments, to the list
+1. Update the shortlist assessment descriptions to match the up-to-date assessment descriptions (where they differ)
+1. Added RPERI assessments wherever we have OBP and no matching RPERI and vice versa
+1. Updated some assessment category descriptions and added some; Synced assessments with new ones via icd_code
+
 ## Release 7.0.3.1: Bug fixes 12/5/2019
 
 1. Re-import dynamically instantiated u_param and u_component objects
