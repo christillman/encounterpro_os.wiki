@@ -4,13 +4,17 @@
 1. Move Search by Description and ICD Code to bottom of assessments pick window
 1. Redo assessment search by list to work within the same page, and respect specialty / assessment type
 1. Withhold Prescription Drugs button if not user.certified (Can prescribe)
+1. Refactor RTF scripting to use lineCount instead of getText().count, save 60% on performance
+1. Disable I'll Be Back and Finished on the RTF window until the script is finished, to avoid crashing
+1. Clear menu caches at user logon to avoid next user getting previous one's menus
+1. Change Tab Order and reduce size of Prefix box in patient data window
 
-### Database Changes (Mod Level 205)
+### Database Changes (Mod Level 206)
 
 1. Add common assessments by specialty from http://icdcodelookup.com (thanks!)
 1. Add other assessments with same icd code as existing common assessments, to the list
 1. Update the shortlist assessment descriptions to match the up-to-date assessment descriptions (where they differ)
-1. Added RPERI assessments wherever we have OBP and no matching RPERI and vice versa
+1. Added RPERI assessments wherever we have OBP and no matching RPERI, and vice versa
 1. Updated some assessment category descriptions and added some; Synced assessments with new ones via icd_code
 
 ## Release 7.0.3.1: Bug fixes 12/5/2019
