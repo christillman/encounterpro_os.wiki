@@ -1,5 +1,16 @@
 
-## Release 7.0.3.2: Rejigger Assessments pick
+## Release 7.0.3.3: (Pending)
+
+1. Fixed bug preventing proper operation of Minimize button
+1. Fixed selection of enum type preferences, e.g. New Assessment Sort
+1. Added Tree type assessment search
+
+### Database Changes (Mod Level 207 Pending)
+
+1. Data to support Tree assessment search 
+1. Added 4 R69-R99 assessment categories
+
+## Release 7.0.3.2: Rejigger Assessments pick 3 June 2019
 
 1. Move Search by Description and ICD Code to bottom of assessments pick window
 1. Redo assessment search by list to work within the same page, and respect specialty / assessment type
@@ -17,7 +28,7 @@
 1. Added RPERI assessments wherever we have OBP and no matching RPERI, and vice versa
 1. Updated some assessment category descriptions and added some; Synced assessments with new ones via icd_code
 
-## Release 7.0.3.1: Bug fixes 12/5/2019
+## Release 7.0.3.1: Bug fixes 12 May 2019
 
 1. Re-import dynamically instantiated u_param and u_component objects
 1. Reference original ICD10-CM description for billing (255 char)
@@ -33,7 +44,7 @@
 1. Remove char(160) (&nbsp;) characters copy/pasted from web page into Excel, from assessment ICD codes and descriptions
 1. Set 'Assessments ICD' in c_Database_System to 'ICD10-CM' (was 'Rwanda')
 
-## Release 7.0.3: Reorganization of libraries, correction of ICD data 23/3/2019
+## Release 7.0.3: Reorganization of libraries, correction of ICD data 23 Mar 2019
 
 Internal reorganization for future maintainability and workability with PB 2017
 
