@@ -1,7 +1,7 @@
 
 ## Release 7.0.3.3: Drug formulation search (Pending)
 
-1. 
+1. Added a new formulation-based selection capability to the application. When a Prescription Drug treatment is being selected, this comes into play with the New Treatment button. The clinician still searches for and selects the drug from within c_Drug_Definition as before, whether by Common List, text or category search etc. Once a drug has been selected, the new code checks to see if that drug is covered within c_Drug_Generic or c_Drug_Brand. Initially these two tables contain only RXNORM drugs, but work is progressing to add non-RXNORM drugs as well. If the drug_id is listed there, a list of formulations is presented, with generic formulations listed on the left and brand formulations listed on the right. These formulations correspond in this release only to RXNORM "prescribable set" SCDs and SBDs. The user selects either a generic or brand formulation, and also an administration frequency. Subsequently the code attempts to locate an existing c_Drug_Administration corresponding to the selected formulation and frequency. If one is found, that administration is selected and the code continues as before. If not, a c_Drug_Administration edit window is opened to allow the user to confirm the formulation and frequency for a new c_Drug_Administration record, and then the code continues as before.
 1. Fixed bug preventing proper operation of Minimize button
 1. Fixed selection of enum type preferences, e.g. New Assessment Sort
 1. Added Tree type assessment search
