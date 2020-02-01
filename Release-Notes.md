@@ -1,12 +1,15 @@
 
-## Release 7.0.3.3: (Pending)
+## Release 7.0.3.3: Drug formulation search (Pending)
 
+1. 
 1. Fixed bug preventing proper operation of Minimize button
 1. Fixed selection of enum type preferences, e.g. New Assessment Sort
 1. Added Tree type assessment search
 
 ### Database Changes (Mod Level 207 Pending)
 
+1. Reworked the RXNORM interface to support SCD/SBD-centric thinking. Our data now reflects only those drugs which exist in a drug formulation in the prescribable RXNORM set. For combination drugs, the idea of "ingredient" changed from identifying the separate chemicals being combined to identifying the specific combinations. The generic ingredient combinations are the MIN term type in RXNORM, so our idea of ingredient now stops at MIN for combination drugs. We do not attempt to track the ingredients of MINs separately (that is still available from RXNORM of course). This change introduces the c_Drug_Formulation, c_Drug_Pack, and c_Drug_Pack_Formulation tables, and repopulates the c_Drug_Brand, c_Drug_Generic, and c_Drug_Generic_Ingredient tables. c_Drug_Brand_Ingredient became a view. The drugs which had previously been added to c_Drug_Definition corresponding to generic chemicals, but not available in any prescribable formulation, have been removed.
+1. Provided consistent preference for TallMan drug spellings per "FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters" and specific points from "ISMP Guidelines for Safe Electronic Communication of Medication Information". The tall man spellings are contained in c_Drug_Tall_Man, and the database functions fn_needs_tallman, fn_tallman, fn_strength, and fn_strength_sort were added to implement the recommendations. These guidelines provide some tall man synonyms which are missing from RXNORM. Note that c_Drug_Tall_Man uses a case-sensitive character set SQL_Latin1_General_CP1_CS (see fn_tallman for example SQL query handling).
 1. Data to support Tree assessment search 
 1. Added 4 R69-R99 assessment categories
 
