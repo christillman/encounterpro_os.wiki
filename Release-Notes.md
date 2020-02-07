@@ -1,5 +1,7 @@
 
-## Release 7.0.3.3: Drug formulation search (Pending)
+## Release 7.0.3.3: Drug formulation search (8 Feb 2020)
+
+This is an interim release, the next release will address known issues defining a treatment once a formulation has been selected.
 
 1. Added a new formulation-based selection capability to the application. When a Prescription Drug treatment is being selected, this comes into play with the New Treatment button. The clinician still searches for and selects the drug from within c_Drug_Definition as before, whether by Common List, text or category search etc. Once a drug has been selected, the new code checks to see if that drug is covered within c_Drug_Generic or c_Drug_Brand. Initially these two tables contain only RXNORM drugs, but work is progressing to add non-RXNORM drugs as well. If the drug_id is listed there, a list of formulations is presented, with generic formulations listed on the left and brand formulations listed on the right. These formulations correspond in this release only to RXNORM "prescribable set" SCDs and SBDs. The user selects either a generic or brand formulation, and also an administration frequency. Subsequently the code attempts to locate an existing c_Drug_Administration corresponding to the selected formulation and frequency. If one is found, that administration is selected and the code continues as before. If not, a c_Drug_Administration edit window is opened to allow the user to confirm the formulation and frequency for a new c_Drug_Administration record, and then the code continues as before.
 1. The existing support for c_Package / c_Drug_Package is still in place. This is not to be confused with c_Drug_Pack and c_Drug_Pack_Formulation, which document RXNORM packs (combinations of formulations together in specific quantities, for example a monthly cycle of contraceptive).
@@ -9,7 +11,7 @@
 1. Fixed selection of enum type preferences, e.g. New Assessment Sort
 1. Added Tree type assessment search
 
-### Database Changes (Mod Level 207 Pending)
+### Database Changes (Mod Level 207)
 
 1. Reworked the RXNORM interface to support SCD/SBD-centric thinking. Our data now reflects only those drugs which exist in a drug formulation in the prescribable RXNORM set. For combination drugs, the idea of "ingredient" changed from identifying the separate chemicals being combined to identifying the specific combinations. The generic ingredient combinations are the MIN term type in RXNORM, so our idea of ingredient now stops at MIN for combination drugs. We do not attempt to track the ingredients of MINs separately (that is still available from RXNORM of course). This change introduces the c_Drug_Formulation, c_Drug_Pack, and c_Drug_Pack_Formulation tables, and repopulates the c_Drug_Brand, c_Drug_Generic, and c_Drug_Generic_Ingredient tables. c_Drug_Brand_Ingredient became a view. The drugs which had previously been added to c_Drug_Definition corresponding to generic chemicals, but not available in any prescribable formulation, have been removed.
 1. Provided consistent TallMan drug spellings per both "FDA and ISMP Lists of Look-Alike Drug Names with Recommended Tall Man Letters" and specific points from "ISMP Guidelines for Safe Electronic Communication of Medication Information". The tall man spellings are contained in c_Drug_Tall_Man, and the database functions fn_needs_tallman, fn_tallman, fn_strength, and fn_strength_sort were added to implement the recommendations. This adds some tall man synonyms which are missing from RXNORM. Note that c_Drug_Tall_Man uses a case-sensitive character set SQL_Latin1_General_CP1_CS (see fn_tallman for example SQL query handling).
@@ -19,7 +21,7 @@
 1. Data to support Tree assessment search 
 1. Added 4 R69-R99 assessment categories
 
-## Release 7.0.3.2: Rejigger Assessments pick 3 June 2019
+## Release 7.0.3.2: Rejigger Assessments pick (3 June 2019)
 
 1. Move Search by Description and ICD Code to bottom of assessments pick window
 1. Redo assessment search by list to work within the same page, and respect specialty / assessment type
@@ -37,7 +39,7 @@
 1. Added RPERI assessments wherever we have OBP and no matching RPERI, and vice versa
 1. Updated some assessment category descriptions and added some; Synced assessments with new ones via icd_code
 
-## Release 7.0.3.1: Bug fixes 12 May 2019
+## Release 7.0.3.1: Bug fixes (12 May 2019)
 
 1. Re-import dynamically instantiated u_param and u_component objects
 1. Reference original ICD10-CM description for billing (255 char)
@@ -53,7 +55,7 @@
 1. Remove char(160) (&nbsp;) characters copy/pasted from web page into Excel, from assessment ICD codes and descriptions
 1. Set 'Assessments ICD' in c_Database_System to 'ICD10-CM' (was 'Rwanda')
 
-## Release 7.0.3: Reorganization of libraries, correction of ICD data 23 Mar 2019
+## Release 7.0.3: Reorganization of libraries, correction of ICD data (23 Mar 2019)
 
 Internal reorganization for future maintainability and workability with PB 2017
 
@@ -94,7 +96,7 @@ Call refresh() in initialize() for user edit window (failing to initialize)
 Modify for compatibility of non-MDY datetime format strings when saving to SQL Server
 </pre>
 
-## Release 7.0.2.1: i18n 7 Sept 2018 
+## Release 7.0.2.1: i18n (7 Sept 2018)
 
 The main thrust of this release was hiding the Americanisms, for example SSN and Zip code, in the new patient entry/edit screens. At the same time flexibility was incorporated to allow these screens to be configured for various situations, including use within the U.S., regarding ID documents and locality designations.
 
@@ -187,7 +189,7 @@ Correct the line numbers in log messages
 Remove unused duplicate of w_edit_patient
 </pre>
 
-## Release 7.0.1.0: ICD10  3 Aug 2018
+## Release 7.0.1.0: ICD10  (3 Aug 2018)
 
 We started from existing EncounterPro-OS version 6.1.1, which seemed to be the last complete production release.
 
