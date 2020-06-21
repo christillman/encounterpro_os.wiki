@@ -1,7 +1,53 @@
 
 ## Release 7.0.3.4: Drug formulation search (21 Jun 2020)
 
-1.
+1. Replaced all packages with new packages which are parallel to formulations. The removed packages, and their related drug definitions, are in parallel archive tables for reference. Revamp of drug treatment screen to accommodate formulation-centric data flow. Drug_administrations are no longer referenced; the structures and code remain in place. Refined the formulation selection window to show only generics related to the brands chosen rather than all generics.
+
+Commit Log:
+<pre>
+ Widen columns to accommodate longer IDs
+ New units and conversions
+ Subcut not SQ, and Strip not Film
+ Cover both inhalant and inhalation, fix injecton RXNORM typo
+ Add chewables
+ Split out specific rxcui updates and admin methods; add new admin methods
+ Widen to accommodate longer descriptions
+ Partial update for 2020-06 RXNORM download. Excludes new drugs, only fixing descriptions and adding dosage forms.
+ Changes for Revising Dosage Forms spread sheet
+ Changes for Revising Dosage Forms spread sheet
+ Setup.nsi wasn't in source, add GenericFormulations, AddDosageForm, AddKenyaDrugs migration files
+ Upgraded PB version
+ Add form_rxcui column / field
+ Decrease severity of error, don't want force quit
+ Remove unused pretty_fraction instance variable and local
+ Add form_rxcui to treatment
+ Always choose drug formulation, hide any drug_administration choices
+ Add titles, pass generic default to stored procedures
+ Rework and revise layout to select formulations instead of drug_administrations. Add Dailymed link.
+ Decrease severity of error, don't want full stop
+ Substitute display_mask for pretty_fraction, add form_rxcui, add selectformulation method
+ Substitute display_mask for pretty_fraction
+ Require a formulation to proceed
+ Add form_rxcui
+ Encapsulate formulation choosing
+ Add COVID-19 diagnosis
+ Inconsistent RXN_Available_Strength
+ Archive drug_definitions (non RXNORM non Kenya)
+ Refresh RXNORM drug tables with newly migrated version including new columns
+ Replace U with UNIT and CC with ML
+ Reassign legacy drug_ids where new ones were created, but legacy ones should have been matched instead (due to spelling differences)
+ If no generic picked, then only the generic formulationss matching the available formulations for the brand that was picked
+ New functions from 202 to 208
+ Utility function for parsing
+ Function used in migration to extract dosage form
+ Procedures added since 202
+ Add form_rxcui column
+ Add c_Drug_Addition to track drugs added besides RXNORM ones
+ Add archive tables
+ Add rxcui columns, widen rxcui to 20 chars and widen brand_name
+ Even after rebuilding, there is some kind of virus in Utilities. Leaving it out of the installer, I don't really think it's needed anyway.
+ Add rxcui column to Dosage_Form table
+</pre>
 
 ### Database Changes (Mod Level 208)
 
