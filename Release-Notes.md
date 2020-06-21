@@ -51,6 +51,9 @@ Commit Log:
 ### Database Changes (Mod Level 208)
 
 1. Limited update for RXNORM content. Only updated existing drug names and formulation descriptions which changed from our baseline two years ago to June 2020. Noted there are 313 new brand names, 4978 new ingredients, and 3796 new formulations, but planning to add these in a future release. Of note: "Inhalant" is changed in most places to "Inhalation", and many of the plant/substance extracts are now labeled "allergenic".
+1. Added archive tables c_Drug_Definition_Archive, c_Drug_Package_Archive, c_Package_Archive to hold data being superseded for future reference.
+1. Widened several id columns to accommodate longer id names.
+1. Replaced legacy packages with formulation-derived packages, populated dose_unit and administer_method columns according to spread sheets.
 
 ## Release 7.0.3.3: Drug formulation search (8 Feb 2020)
 
