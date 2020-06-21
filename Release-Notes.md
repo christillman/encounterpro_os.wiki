@@ -14,9 +14,8 @@ Commit Log:
  Widen to accommodate longer descriptions
  Partial update for 2020-06 RXNORM download. Excludes new drugs, only fixing descriptions and adding dosage forms.
  Changes for Revising Dosage Forms spread sheet
- Changes for Revising Dosage Forms spread sheet
  Setup.nsi wasn't in source, add GenericFormulations, AddDosageForm, AddKenyaDrugs migration files
- Upgraded PB version
+ Upgraded PB version (still 2017)
  Add form_rxcui column / field
  Decrease severity of error, don't want force quit
  Remove unused pretty_fraction instance variable and local
