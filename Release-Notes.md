@@ -6,7 +6,6 @@
 1. Sort formulations by strength primarily rather than by alpha primarily
 
 Commit Log:
-
 <pre>
  Remove reference to dosage_form etc
  Syntax for drop column, wrong column name in check
@@ -42,7 +41,7 @@ Commit Log:
  New view for sp_drug_search
  Provide a default so the screen can exit
  Avoid duplicate unit UNIT
-<pre>
+</pre>
 
 ### Database Changes (Mod Level 209)
 
