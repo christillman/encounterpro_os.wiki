@@ -1,4 +1,56 @@
 
+## Release 7.0.3.5: Kenya drugs, app fixes (17 Oct 2020)
+
+1. Replaced all Kenya drugs, referencing 09_18_2020 KenyaRetentionDrugsUpdate (imported into new Kenya_Drugs staging table)
+1. Added injectable routes per 08_14_2020_Injectables Present and Not Present in KE_Formulary
+1. Sort formulations by strength primarily rather than by alpha primarily
+
+Commit Log:
+
+<pre>
+ Remove reference to dosage_form etc
+ Syntax for drop column, wrong column name in check
+ Update tallman in generic_name
+ Add bulk insert for Kenya_Drugs
+ Release 7.0.3.5, Mod 209
+ Correct administer_method to route
+ DML changes for Mod 209 version 7.0.3.5
+ DDL changes Mod 209 for 7.0.3.5
+ Add route
+ Datawindow for routes
+ Add ability to select route
+ Make administration_method optional in join with package
+ Object to allow selection of route in w_drug_treatment
+ Add route to treatment
+ Add route to description, make administration_method optional in join
+ Check for valid_in according to c_Office
+ Drug Packs
+ Systematize Kenya Drug replacement from imported spreadsheet
+ Parsing functions for formulations
+ New method to populate route list
+ Don't show drugs in list, even shortlists, which are not valid in the country the office is located in.
+ Add option to show overlaid generic and brand lists rather than dual lists
+ Add object to allow route selection popup
+ do not set dispense amount ahead of dose being selected
+ don't display max dose message, max doses to be reviewed later; highlight missing fields in yellow
+ override text to blank if amount is 0
+ The package description now includes the drug name (from the formulation description) so don't prepend the drug name
+ Sort by strength, then alpha
+ Revise to use v_drug_search
+ Also return ingredient, and ONLY return generic formulations matching brand formulations if brand was picked
+ Also return ingredient
+ New view for sp_drug_search
+ Provide a default so the screen can exit
+ Avoid duplicate unit UNIT
+<pre>
+
+### Database Changes (Mod Level 209)
+
+1. Added route column in p_Treatment_Item
+1. Added Kenya_Drugs table and populated from spreadsheet
+1. Updated c_Drug_Generic, c_Drug_Brand, c_Drug_Definition for Kenya drug changes
+
+
 ## Release 7.0.3.4: Drug formulation search (21 Jun 2020)
 
 1. Replaced all packages with new packages which are parallel to formulations. The removed packages, and their related drug definitions, are in parallel archive tables for reference. Revamp of drug treatment screen to accommodate formulation-centric data flow. Drug_administrations are no longer referenced; the structures and code remain in place. Refined the formulation selection window to show only generics related to the brands chosen rather than all generics.
