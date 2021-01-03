@@ -1,4 +1,33 @@
 
+## Release 7.0.3.6: Kenya drugs relations, drugs data cleanup (4 January 2021)
+
+1. Set the route (administer method) when opening the treatment window, if there is only one in the list for the package
+
+### Database Changes (Mod Level 210)
+
+1. Remove RXN_Available_strength column from c_Drug_Formulation, add valid_in to c_Drug_Brand and c_Drug_Generic
+1. Add generic_only and date_added columns to Kenya_Drugs
+1. Add c_Drug_Brand_Related and c_Drug_Generic_Related tables to document relationship between country drug lists and EncounterPro
+1. Add sp_add_epro_drug and sp_remove_epro_drug procedures to better automate drug imports
+1. change dose-units for 'Insulin' drug formulations to 'UNITS'
+1. update drug synonyms (removed duplicate which caused error in script run)
+1. Update u_top_20 table with patient and pharmacy medication instructions to be displayed by default when user selects the special instructions box
+1. Update common_name in c_drug_definition where NULL
+1. Revised_Alphabetized generic_names 11_12_2020.xlsx
+1. Copy of Kenya_RXNORM_Mismatches (002)_Updated 10_30_2020_Corrected.xlsx
+1. 11_16_2020 KenyaRetentionDrugsDeletions.csv
+1. 11_17_2020 KenyaRetentionDrugsUpdateEdited.xlsx (11_17_2020 KenyaRetentionDrugsAdditions.csv)
+1. 11_20_2020_Insulin Package Definitions.docx
+1. 11_26_2020 dose_unit_assignment_corrections accompanying document.docx
+1. Feedback2_Brand_Ingredients_2020_09_27_Dev.xlsx
+1. Check all brands have associated generic
+1. Remove generic formulations introduced from Kenya retention drugs that were entered as brand drug formulations.
+1. Add missing formulations which were available in the RXNORM full database (obsolete, suppressed) and used in Kenya.
+1. Remove 'Inj-xxx' dosage_forms
+1. Remove duplicate administer methods (e.g. Aranesp)
+1. Standardise generic drug names to RXNORM format (eliminate most salts, correct ingredient order, etc)
+
+
 ## Release 7.0.3.5: Kenya drugs, app fixes (17 Oct 2020)
 
 1. Replaced all Kenya drugs, referencing 09_18_2020 KenyaRetentionDrugsUpdate (imported into new Kenya_Drugs staging table)
