@@ -1,4 +1,67 @@
 
+## Release 7.0.3.7: Kenya drugs cleanup, Kenya vaccines (21 March 2021)
+
+1. Fix: Configuration menu title doesn't respond when clicking on some windows
+1. Fix: Vaccines procedures not shown on list
+1. Remove references within the application to the administer_method field in the packages table (now use c_Package_Administration_Method one-to-many, but GUI references not replaced)
+1. Add Export Log button on F3 screen
+1. Add Hover text for Selected items (without wrapping) and drug list (with wrapping) in the drug selection window for evaluation, maybe limit hover to only the long ones?
+1. Upgrade to Powerbuilder 2019 R3 release
+
+### Database Changes (Mod Level 211)
+
+1. Correct erroneous removal of formulations in Mod 210 
+1. Update package administer_methods, remove incorrect Subcutaneous methods for injectables
+1. Add generic_form_rxcui column to c_Drug_Formulation and populate it initially
+1. Update valid_in by referencing Kenya_Drugs
+1. Add Kenya vaccines
+1. Update tallman spellings referencing https://www.hqsc.govt.nz/our-programmes/medication-safety/publications-and-resources/publication/1281/
+1. Add valid_in column for Immunizations and initially populate with us;ke;
+
+Selected commit log messages
+<pre>
+ Upgrade to PB 2019 R3, new runtime
+ Upgrade to 2019 R3, add pb.ini and encounter.ini
+ Add soap and pbdom pbds in library list to work around 2019 R3 PBX problems
+ Update to 7.0.3.7
+ add copy in my own attachments folder for debugging
+ Add generic_form_rxcui placeholders in script
+ Rename temp tables to avoid conflicts during single install transaction
+ Rename file
+ Check for column exists
+ Add generic_form_rxcui column for generic list matching
+ Upgraded to PB 2019 R3
+ Add tooltip to description
+ Add tooltip
+ Add export log button
+ Widen and wrap description
+ administer_method is no longer part of the package
+ Add export function for system log
+ Missing brands
+ Show vaccines not in c_Drug_Generic
+ Don't lose case sensitivity for tallman table
+ Tall man spelling table
+ Widen column, add primary key
+ need for country specific immunizations
+ Add generic_form_rxcui column for generic list matching
+ Allow vaccines to work
+ Correct logic brand vs generic
+ Look for related_generic_formulation
+ Insert drug_ids into c_Drug_Definition not brand_name_rxcui
+ Retroactive: avoid infinite loop when a term matches two spellings
+ Correct Mod 210 erroneous removal of formulations
+ Update administer_methods
+ Remove incorrect Subcut methods
+ Add generic_form_rxcui column and populate
+ Update valid_in by referencing Kenya_Drugs
+ Add Kenya vaccines
+ Reset package dose units 
+ Uncomment menu configuration code which was commented during the reorganization
+ Rename to get the execution order right
+ Can't use the same temp table name again in the single upgrade session
+ Remove second dexketoprofen, caused duplicate insertion error
+</pre>
+
 ## Release 7.0.3.6: Kenya drugs relations, drugs data cleanup (4 January 2021)
 
 1. Set the route (administer method) when opening the treatment window, if there is only one in the list for the package
