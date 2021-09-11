@@ -1,3 +1,10 @@
+## Release 7.0.3.8: Vaccines (12 September 2021)
+
+1. Change: TBS
+
+### Database Changes (Mod Level 211)
+
+1. Change: TBS
 
 ## Release 7.0.3.7: Kenya drugs cleanup, Kenya vaccines (21 March 2021)
 
