@@ -6,8 +6,6 @@
 
 1. Change: TBS
 
-## Release 7.0.3.7: Kenya drugs cleanup, Kenya vaccines (21 March 2021)
-
 Selected commit log messages
 <pre>
 Add go after every script
@@ -45,6 +43,8 @@ Add soap and pbdom clients to install
 Upgrade to PB 2019 R3, new runtime
 Upgrade to 2019 R3, add pb.ini and encounter.ini
 </pre>
+
+## Release 7.0.3.7: Kenya drugs cleanup, Kenya vaccines (21 March 2021)
 
 1. Fix: Configuration menu title doesn't respond when clicking on some windows
 1. Fix: Vaccines procedures not shown on list
