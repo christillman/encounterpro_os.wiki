@@ -8,6 +8,44 @@
 
 ## Release 7.0.3.7: Kenya drugs cleanup, Kenya vaccines (21 March 2021)
 
+Selected commit log messages
+<pre>
+Add go after every script
+Release 7.0.3.8, re-enable EPro utilities install
+Move common initialize and database upgrade to app open event (before w_main open)
+Delay setting db mod level until after success upgrading, record upgrade steps in log
+Move database upgrade to app open event (before w_open)
+Move upgrade up to before w_main open to avoid suppressed errors in initialization
+Release 7.0.3.8, add Utilities back in after virus hopefully removed
+Use PBRuntime_FILENAME
+Use CLUSTERED COLUMNSTORE INDEX, make indexing separate
+Influenza new and removed
+Substitute newer pbdom, simplify usage
+Runtime version upgrade
+Workspace change with new version
+Release 7.0.3.8
+Use f_choose_vaccine to get the formulation
+Add drug_id for vaccines
+Correct the comment
+Add drug_id for vaccine selection
+Extract f_choose_vaccine
+Add uo_drug_package to allow nurse selection of vaccine formulation if needed
+DDL changes Vaccines 7.0.3.8 Mod 212
+Fix bug retroactive
+Data changes Vaccines 7.0.3.8 Mod 212
+Correct drug variations retroactively
+Remove stray selects, add GOs
+Add new columns in formulations table, update to account for non-removable Kenya drugs
+Remove commented lines which were extracted to f_choose_formulation
+Retroactively remove double spaces
+Remove triggers which automatically maintain relation to c_Drug_Definition; a drug_id foreign key is added, and the vaccine description and status will now be independent of drug_definition
+Remove previously superceded objects
+Upgrade to PB build 2703
+Add soap and pbdom clients to install
+Upgrade to PB 2019 R3, new runtime
+Upgrade to 2019 R3, add pb.ini and encounter.ini
+</pre>
+
 1. Fix: Configuration menu title doesn't respond when clicking on some windows
 1. Fix: Vaccines procedures not shown on list
 1. Remove references within the application to the administer_method field in the packages table (now use c_Package_Administration_Method one-to-many, but GUI references not replaced)
