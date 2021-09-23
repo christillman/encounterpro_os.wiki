@@ -1,10 +1,35 @@
 ## Release 7.0.3.8: Vaccines (12 September 2021)
 
-1. Change: TBS
+1. Introduce Kenya vaccines, activated by the o_Office country code setting
+1. Upgrade to PB 2019 R3 build 2703, new runtime. New RuntimeInstaller.msi not yet implemented, still relying on workaround of copying DLLs to previous folder
+1. Re-enable EPro utilities install at 1.0.2.0 (rebuilt in Visual Studio)
+1. Use latest pbdom document tree as PBD, eliminate previously installed problematic PBX code
+1. Add f_choose_vaccine similar to f_choose_formulation, but use the single column approach
+1. Call f_choose_vaccine from vaccine specification and recording windows, adding uo_drug_package button to call it
 
 ### Database Changes (Mod Level 212)
 
-1. Change: TBS
+1. Add valid_in column to c_Immunization_Dose_Schedule, remove from unused c_Immunization_Schedule
+1. Re-create c_Vaccine table substituting drug_id column for unused procedure_id. c_Procedure references vaccine_id, which is now an actual vaccine_id not a drug_id, and the drug_id column in c_Vaccine points to the drug_id in use. This allows more than one vaccine to be designated for the same drug (e.g., different age groups). The triggers linking to c_Drug_Definition were discontinued.
+1. Add last_updated column to c_Vaccine_Disease to ease re-entrancy
+1. Removed workaround bypass for 'Vaccine' drug_type in v_drug_search. Now vaccines need to obey the regular valid_in rules for drugs
+1. Create separate procedures sp_add_rxnorm_drug and sp_remove_rxnorm_drug to facilitate rxnorm updates
+1. Drop several unused procedures which have non-working syntax per migration report
+1. Check c_Immunization_Dose_Schedule.is_valid in jmj_immunization_rules and fn_immunization_next_dose_date
+1. Use CLUSTERED COLUMNSTORE INDEX for RXNORM tables to speed lookups
+
+1. Remove 'Vaccine' drug_type from non-vaccines where it was applied incorrectly
+1. Eliminate double-spaces from drug descriptions
+1. Remove Kenya drugs which duplicate RXNORM ones
+1. Add new Diseases 'Smallpox and Monkeypox','Anthrax','Herpes Zoster (Shingles)' and maintain linkages to disease groups
+1. Correct some inappropriately truncated generic names in c_Drug_Definition and Kenya_Drugs.
+1. Populate drug_id in c_Vaccine, and update relationships in c_Vaccine_Disease
+1. Add modern drug makers and vaccine makers and remove obsolete ones
+1. Update c_Procedure descriptions per spreadsheet, add new procedures tying to new vaccines
+1. Add age ranges per spreadsheet and standardise descriptions
+1. Add Kenya records in c_Immunization_Dose_Schedule per spreadsheet
+1. Update top 20 entries with wandering common and generic names
+1. Add RXNORM 2019/20/21 influenza vaccines, remove the earlier versions
 
 Selected commit log messages
 <pre>
