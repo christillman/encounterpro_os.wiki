@@ -1,8 +1,20 @@
 ## Release 7.1.0.0: Green Olive EHR (31 December 2021)
 
+1. Use Green Olive EHR branding, including changing the background color throughout the app
+1. Fix the login / main page sequencing to avoid showing the previously selected client when opening before login. Make the login window smaller and include artwork.
+1. Add u_soap_page_results object for the Chart with encounter list at left, menu at right and lab results in the middle.
+1. Fix the occasional bug after abrupt stop that the next connection is unsuccessful
+1. Default "menu_id" as token1 when Menu is chosen in param class editing
 
 ### Database Changes (Mod Level 213)
 
+1. Add Linux script for processing the Uganda drug list into a reasonable data document
+1. Improve sp_add_epro_drug, avoiding creation of duplicates in c_Drug_Generic and c_Drug_Formulation
+1. Remove previously created duplicates in c_Drug_Generic and c_Drug_Formulation
+1. Add unique indexes to prevent duplicates in future
+1. Add Livingstone drug list, with reference to Uganda drug list
+1. Update valid_in to add UG wherever KE is present
+1. Handle other countries besides Kenya in fn_next_country_id
 
 Selected commit log messages
 <pre>
