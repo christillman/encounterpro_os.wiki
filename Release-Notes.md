@@ -1,3 +1,60 @@
+## Release 7.1.0.0: Green Olive EHR (31 December 2021)
+
+
+### Database Changes (Mod Level 213)
+
+
+Selected commit log messages
+<pre>
+Make it re-entrant
+Release 7.1.0.0,  Mod 213
+DDL changes mod 213
+Improvements supporting rxnorm upgrades
+New icons for GreenOlive EHR
+SET QUOTED_IDENTIFIER ON
+Improve readability
+Remove rxnorm stuff, correct logic for creating generic record (avoid duplicates)
+Correct copied brand -> generic, make the messages appear
+Table for Uganda drug reference
+Add unique name indexes
+Upgrade DML scripts
+Make the new country_id function handle more than just Kenya
+Script when combined with Excel process, allows import of Uganda drug list for processing
+Update column width for rxcui to 20
+Update rxcui length to 20
+Retroactive correction, applied in 213
+Fix frozen encounter menu
+Substitute main_window for w_main
+Check for data update failure
+Add menu_id when menu is chosen
+Remove first_time check
+Separate out crash_cleanup so it only happens in open event
+Protect from null current_user
+Change w_main to main_window
+Center to w_logon rather than main_window
+Param Class substitute for description
+Check IsValid also
+Reference the main window through main_window variable rather than w_main class reference
+Move initialize_objects, first logon, and splash screen from post_open into the app open event
+Remove URL from logo
+Add retry in case connection structure just needed cleaning
+Use fixed window size for w_about
+Use variable rather than window_type in IsValid and IsNull checks for main window; resequence w_splash, w_logon, and w_main opening
+Fix file encoding
+Revert the change to use COLOR_BACKGROUND global. PB rewrites the hard colded value when an object is edited. Instead global-replace with the numeric value.
+Use olive green background
+Try results derived from observations instead
+New SOAP page for results
+Change COLOR_BACKGROUND = rgb(165,188,109) for green olive
+Do the login in front of the splash screen instead of in front of w_main
+Redesign for green olive logo
+Always check the objects
+Set the background for this object used outside of w_window_base
+Set background color separately because not inherited from window_base
+Move default UPDATE to DDL script
+Remove extra valid_in UPDATE
+</pre>
+
 ## Release 7.0.3.8: Vaccines (12 September 2021)
 
 1. Introduce Kenya vaccines, activated by the o_Office country code setting
