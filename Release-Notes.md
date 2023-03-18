@@ -1,6 +1,6 @@
-## Release 7.1.0.0: Green Olive EHR (31 December 2021)
+## Release 7.2.0.0: Uganda drugs (18 March 2023)
 
-### Database Changes (Mod Level 213)
+### Database Changes (Mod Level 214)
 
 Selected commit log messages
 <pre>
