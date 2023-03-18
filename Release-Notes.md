@@ -1,5 +1,13 @@
 ## Release 7.1.0.0: Green Olive EHR (31 December 2021)
 
+### Database Changes (Mod Level 213)
+
+Selected commit log messages
+<pre>
+</pre>
+
+## Release 7.1.0.0: Green Olive EHR (31 December 2021)
+
 1. Use Green Olive EHR branding, including changing the background color throughout the app
 1. Fix the login / main page sequencing to avoid showing the previously selected client when opening before login. Make the login window smaller and include artwork.
 1. Add u_soap_page_results object for the Chart with encounter list at left, menu at right and lab results in the middle.
