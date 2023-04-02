@@ -1,6 +1,7 @@
-## Release 7.2.0.0: Uganda drugs (18 March 2023)
+## Release 7.2.0.0: Catch-up (2 April 2023)
 
 ### Database Changes (Mod Level 214)
+Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to get that ready soon for the next release.
 
 Selected commit log messages
 <pre>
