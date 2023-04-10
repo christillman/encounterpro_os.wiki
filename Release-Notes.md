@@ -2,6 +2,14 @@
 
 ### Database Changes (Mod Level 214)
 Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to get that ready soon for the next release.
+1. New functions to provide standardized formatting for dosage forms and units within formulations
+1. Work done on sp_add_epro_drug to standardize the addition process for drug imports
+1. Added c_Drug_Source_Formulation table to take the place of c_Drug_Brand_Related and c_Drug_Generic_Related, combining references for all other sources besides RXNORM
+1. Added Uganda_Drugs table with reviewed column to track status of Uganda additions
+1. Add synonyms for dosage forms
+1. Standardize many formulations wording of dosage forms and units designations
+1. Remove duplicates in c_Package_Administration_Method
+1. Update c_Vaccine to use drug_id rather than vaccine_id as the key
 
 Selected commit log messages
 <pre>
