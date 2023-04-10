@@ -5,6 +5,55 @@ Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to g
 
 Selected commit log messages
 <pre>
+Move Uganda drugs to Mod 215
+Temporarily drop insert trigger
+Comment print statements to avoid disrupting DDL execution during upgrade
+Widen code columns
+Add c_Drug_Source_Formulation and Uganda_Drugs.txt
+Disintegrating Oral Strip, remove function using cross apply
+Avoid errors trying to add null generic name
+Use lower case for milli / micro m
+Changed function signature
+Rebuild CSharpGACTool
+Rebuild utilities
+Work to improve EncounterPro_OS Utilities installer
+New tables to support Uganda drugs
+Increase column width
+Add vw_dose_unit in source
+Table scripts for mod 214
+New and changed procedures for mod 214
+New functions to support f_sql_property. ODBC Driver 17 does not support SQLSA / SQLDA "syntax error WHERE CURRENT" So, implement two substitutes, one for a NUMBER data type and one for STRING. These are the only two return_data_type in c_property currently for "SQL" property_type
+Use new fn_std_dosage_form and vw_dose_unit to add missing packages
+New ingredient, dispense_unit, dosage_form, dose_unit functions for Mod 214 to support migration of Uganda drugs
+Increase parameter width
+test-crash target is only for development
+Add utilities_ok() to protect Epro Utilities calls
+Add SQL Server authentication and make it preferred
+Force native client because ODBC 17 doesn't work with SELECTBLOB
+Accommodate ODBC Driver 17 without the need for a DSN
+Reflect the conversion to use ODBC Driver 17
+For ODBC Driver 17, it does not play well with SQLSA. Substitute 3 new stored procs to return 1 value (string, number, or datetime). If blob / text is needed, will implement later.
+Previous reference to sp_primary_service_check removed, there is no longer an o_Patients table
+Changes to accommodate ODBC Driver 17 for SQL Server
+Work on Kenya drugs
+Work on TallMan
+In order to make keyboard shortcuts available, create a hidden menu
+Extract select_image, remove pb_up and pb_down, Correct Reports to Results, add picture and attachment_details, base logic on attachments visibility
+Remove failed_once, failed_mappings, clarify rendering logic
+Replace vaccine_id with vaccine_drug_id
+Make pb_up and pb_down visible
+Remove rendered_file, failed_once, and failed_mappings columns (render every time)
+Ciru prefers that the context description override the file name tag
+u_component_service_immunization is now hopefully unused, replaced procedure selection with vaccine selection
+In order to make keyboard shortcuts available, create a hidden menu. Rename menu to istr_menu.
+Protect from divide by 0
+Add enforcement for only one record in o_Office, remove old Interfaces files
+Tweak button placement
+Standardise file naming
+Eliminate join on drug_id = vaccine_id (use c_Vaccine table instead)
+Prevent additional admin methods getting added if one already there
+Added post when calling close() to prevent consistent crash
+Make upgrade progress messages log-only
 </pre>
 
 ## Release 7.1.0.0: Green Olive EHR (31 December 2021)
