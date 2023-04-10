@@ -1,4 +1,9 @@
-## Release 7.2.0.0: Catch-up (2 April 2023)
+## Release 7.2.0.0: Playing catch-up (2 April 2023)
+
+1. Added checks to prevent crashing if utilities isn't properly loaded
+1. Rebuilt utilities with improved installer, latest release 1.0.4
+1. Make SQL Server authentication the preferred connection mode, to support small LANs without domain authentication
+1. Improve the menu system to better support keyboard shortcuts
 
 ### Database Changes (Mod Level 214)
 Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to get that ready soon for the next release.
@@ -10,6 +15,7 @@ Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to g
 1. Standardize many formulations wording of dosage forms and units designations
 1. Remove duplicates in c_Package_Administration_Method
 1. Update c_Vaccine to use drug_id rather than vaccine_id as the key
+1. Allow only one record in o_Office
 
 Selected commit log messages
 <pre>
