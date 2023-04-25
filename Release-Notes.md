@@ -1,3 +1,22 @@
+## Release 7.2.1.0: Uganda drugs (25 April 2023)
+
+1. Add optional display of messages if log level decreased in ini file
+
+### Database Changes (Mod Level 215)
+
+1. Add the Uganda drugs which were processed and reviewed last year into EncounterPro, and Uganda_Drugs reference table
+
+Selected commit log messages
+<pre>
+Release 7.2.1.0 Mod 215, Reviewed Uganda drugs
+Allow entry if brand_form_rxcui specified
+Increase window height and message height
+Display dbconnect input parameters
+Add ability to display log messages at ini file log level
+Add Uganda interfaces folder
+Moved Uganda_drugs to 215
+</pre>
+
 ## Release 7.2.0.0: Playing catch-up (2 April 2023)
 
 1. Added checks to prevent crashing if utilities isn't properly loaded
@@ -19,7 +38,6 @@ Unfortunately this comes without the reviewed Uganda Drugs. I'll be looking to g
 
 Selected commit log messages
 <pre>
-Move Uganda drugs to Mod 215
 Temporarily drop insert trigger
 Comment print statements to avoid disrupting DDL execution during upgrade
 Widen code columns
