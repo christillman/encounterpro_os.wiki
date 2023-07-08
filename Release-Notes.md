@@ -1,3 +1,46 @@
+## Release 7.2.1.1: We're in business (8 July 2023)
+
+1. Issue #8: Wordcap for first name, middle name, last name, and address 1 in the new patient entry screen.
+1. Issue #9: Wordcap for first name, middle name, last name, and degree and suffix in the new user entry screen.
+
+
+### Database Changes (Mod Level 216)
+
+1. Fix up fn_wordcap, fn_strength, and sp_add_epro_drug.
+1. Clean up ambiguous synonyms, and re-run TallMan scripts.
+
+Selected commit log messages
+<pre>
+Release 7.2.1.1, Mod level 216, Powerbuilder runtime 2797
+Add green-olive-avi-02.ico
+Update synonyms and tallman
+Disable pretty_phone, exclude generic name NULL, fix fn_strength and fn_wordcap functions
+Fix fn_wordcap to prevent null result
+Exclude null generic name
+Change en_us to en-US
+default to MSOLEDBSQL driver
+Fix image paths to use PBR file
+wordcap for name fields (#9)
+wordcap for first, middle, last name and address1 (#8)
+Restore object which had been thought unused
+Add common_thread.utilities_ok() check
+Move EncounterPro folder to C:\
+Move PB runtime to 19.2.0.2797, Add blob test to open event
+Add obj bin in VS folders
+Add urgency and impact textareas
+Update new_feature.yml
+Delete bug_report.md
+Create bug.yml
+Create new_feature.yml
+Create config.yml
+Update README.md
+Add covenant badge
+Create CODE_OF_CONDUCT.md
+Create Contributing.md
+Fix README.md links
+Spruce up README.md
+</pre>
+
 ## Release 7.2.1.0: Uganda drugs (25 April 2023)
 
 1. Add optional display of messages if log level decreased in ini file
