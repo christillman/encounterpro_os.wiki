@@ -2,12 +2,15 @@
 
 1. Issue #8: Wordcap for first name, middle name, last name, and address 1 in the new patient entry screen.
 1. Issue #9: Wordcap for first name, middle name, last name, and degree and suffix in the new user entry screen.
-
+1. Enable the specific result buttons in the observation attribute editor
+1. Change default driver to MSOLEDBSQL 
+1. Upgrade to Powerbuilder runtime 2797
 
 ### Database Changes (Mod Level 216)
 
 1. Fix up fn_wordcap, fn_strength, and sp_add_epro_drug.
 1. Clean up ambiguous synonyms, and re-run TallMan scripts.
+1. Disabled the fn_pretty_phone function for now
 
 Selected commit log messages
 <pre>
