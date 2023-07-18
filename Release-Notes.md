@@ -1,3 +1,44 @@
+## Release 7.2.1.1: Full speed ahead (18 July 2023)
+
+1. Issue #8, #9: Wordcap for existing names.
+1. Hide Dose Based on widgets (#11)
+1. UG branded drug formulation(s) not showing in application (#12)
+1. Add TextMaker in installer as default Edit application for RTF
+
+### Database Changes (Mod Level 216)
+
+1.  Ensure rxcui, drug_id and name is unique in both c_Drug_Brand and c_Drug_Generic
+1.  Add PKs on c_Drug_Generic and c_Drug_Brand
+1.  Add mutually_exclusive_items column to c_Workplan_Step
+
+Selected commit log messages
+<pre>
+1.  Release 7.2.1.2, Mod 217
+1.  Need to drop column and constraint before setting generic_name not null
+1.  common_name can only be 80 chars
+1.  Comment portion of trigger involved in recursive updates causing stack overflow
+1.  Ensure drug_id is unique in both c_Drug_Brand and c_Drug_Generic
+1.  Add PKs on c_Drug_Generic and c_Drug_Brand
+1.  Add mutually_exclusive_items to c_Workplan_Step, not present in our database but is in the app
+1.  Recover procedures which had syntax errors
+1.  UG branded drug formulation(s) not showing in application (#12) Title case user and patient names (#8, #9), Sync configuration data for Livingston
+1.  Hide Dose Based on widgets (#11)
+1.  Ignore the db preference for temp_path, and replace c:\temp with userfolder TEMP lookup. This will avoid permissions problems writing to C:
+1.  Replace c:\temp with temp_path
+1.  Give a little bit of margin around the RTF
+1.  Remove egregious transaction
+1.  Move view mode setting to post_open, and when Refreshing set to Normal mode before refresh (avoids Japanese looking characters)
+1.  Clear the header also (prevent duplication of header on Refresh)
+1.  Create epro tempdir if not exists
+1.  Add column in table script which was added in Mod 212 to production
+1.  Remove installed_local_key column which was added in the 6.1.1 design but excluded in releases and from further development in the open source version (because the change wasn't complete).
+1.  Remove dashboard_datawindow_config_object_id column which was added in the 6.1.1 design but excluded in releases and from further development in the open source version (because the change wasn't complete).
+1.  Remove [authority_id] and [authority_category] columns which were added in the 6.1.1 design but excluded in releases and from further development in the open source version (because the change wasn't complete).
+1.  PBL catchup
+1.  Create SECURITY.md
+1.  Create PULL_REQUEST_TEMPLATE.md
+</pre>
+
 ## Release 7.2.1.1: We're in business (8 July 2023)
 
 1. Issue #8: Wordcap for first name, middle name, last name, and address 1 in the new patient entry screen.
