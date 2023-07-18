@@ -1,11 +1,12 @@
-## Release 7.2.1.1: Full speed ahead (18 July 2023)
+## Release 7.2.1.2: Full speed ahead (18 July 2023)
 
 1. Issue #8, #9: Wordcap for existing names.
 1. Hide Dose Based on widgets (#11)
 1. UG branded drug formulation(s) not showing in application (#12)
+1. Fix view mode for report RTF window (#15)
 1. Add TextMaker in installer as default Edit application for RTF
 
-### Database Changes (Mod Level 216)
+### Database Changes (Mod Level 217)
 
 1.  Ensure rxcui, drug_id and name is unique in both c_Drug_Brand and c_Drug_Generic
 1.  Add PKs on c_Drug_Generic and c_Drug_Brand
