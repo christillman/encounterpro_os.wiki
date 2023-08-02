@@ -1,10 +1,12 @@
 ## Release 7.2.1.2: Full speed ahead (18 July 2023)
 
+Note, this installer was rebuilt August 2, 2023. There was an error updating the database, which required a new .mdlvl file. At the same time, I removed the TextMaker installer after I found out it needed a product key applied when first running it. If we decide to use TextMaker later, we'll need to install it and apply product keys separately.
+
 1. Issue #8, #9: Wordcap for existing names.
 1. Hide Dose Based on widgets (#11)
 1. UG branded drug formulation(s) not showing in application (#12)
 1. Fix view mode for report RTF window (#15)
-1. Add TextMaker in installer as default Edit application for RTF
+
 
 ### Database Changes (Mod Level 217)
 
