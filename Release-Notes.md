@@ -8,7 +8,7 @@
 
 Selected commit log messages
 <pre>
-Commmit log in a transaction, if no other trans pending in server
+Commit log in a transaction, if no other trans pending in server
 Select the specified formulation in set_drug, and improve error handling
 Update data source with ANSI joins
 Use drug_id, not vaccine_id from c_vaccine.
