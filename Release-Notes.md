@@ -1,3 +1,68 @@
+## Release 7.2.1.2: Pulling the hair out (11 August 2023)
+
+1. 
+
+### Database Changes (Mod Level 218)
+
+1.  
+
+Selected commit log messages
+<pre>
+Commmit log in a transaction, if no other trans pending in server
+Select the specified formulation in set_drug, and improve error handling
+Update data source with ANSI joins
+Use drug_id, not vaccine_id from c_vaccine.
+Refactored to use treatment object
+Added some bits from w_drug_admin_edit and w_svc_drug_treatment_edit which are being bypassed. Refactored f_choose_formulation to use treatment object. Ensured a package is selected when opening the window, and formulation form_rxcui is available. Some help may be needed in the future if more than one package is available per formulation.
+Bypass w_drug_admin_edit, refactor f_choose_formulation to use treatment object.
+Comment out drug administration for now, just log if package not found
+Bypass w_svc_drug_treatment_edit, add f_choose_formulation when necessary. Now using only w_drug_treatment.
+Remove excess code
+Call order_treatment which calls new_treatment within, instead of just new_treatment (same as in f_order_treatment_list)
+In order to get w_drug_treatment open (w_drug_admin_edit is now defunct) Include the query when logging this error
+Remove initial commas on dbparm
+Make add_field a bit more performant
+Set tabs on bottom
+Reposition command buttons so they don't overlap with tab row
+Re-import old v15 TX text control for potential use going to TX text control v28
+Update logo/picture and copyright
+Update copyright, and revert to default rich text edito
+Add Country_Phone_Prefix as a single value list item
+Change COALESCE to IsNull, prevents MSOLEDBSQL Command is not prepared error
+Add a small left margin to be sure it's visible on the screen
+Removed if (allow_editing), we were already within that section to detect this click
+Add encounter_id column for filtering
+Clarify with this. decorator
+Record missing drug ids
+Set headerfooter false to make the rte area large
+Missing the incrementer
+Fix field visibility and validation logic in the Patient data editing window (#23)
+Fix visibility of SSN/State/Zip vs. ID Document/Country (#14)
+adodb IS used in u_component_property, eg Patient WGT/HGT
+Set the DisplayLogLevel to 4 so errors are displayed to the users
+Make the document display 2/3 and the list 1/3
+Add filtering for encounter_id
+Add some small sleep to help with ADODB connection
+Fix missing UPDATE capability (# 21)
+fix logging change this to po_null, runtime error)
+w_svc_drug_treatment_edit no longer in use, issue #20 22/7/2023
+Juggle the order of the routines for comparability to w_drug_treatment
+Improve null resistance
+Allow graceful cancel when Finished button clicked during RTF generation
+Add country
+sp_update_observation sets last_updated on c_Observation_Tree, so need to re-retrieve (noticed bug in Ciru's o_log)
+Add country
+Improved error handling
+Remove the id and caused_by_id columns from the o_log table. Add progress_seconds decimal column to aid in performance monitoring.
+Clean up the Load Schema file function, and return more info about problems
+Add log_db_with_seconds to support performance investigations
+Instrument the display_script functions to get an idea how long each one takes. Hide the control while it's populating, and update a wait_window with the progress.
+Update actor address for country
+Fix the tree's background color
+Refactor, DRY
+Fix retrieve I broke in C.A.R.E. tab
+</pre>
+
 ## Release 7.2.1.2: Full speed ahead (18 July 2023)
 
 Note, this installer was rebuilt August 2, 2023. There was an error updating the database, which required a new .mdlvl file. At the same time, I removed the TextMaker installer after I found out it needed a product key applied when first running it. If we decide to use TextMaker later, we'll need to install it and apply product keys separately.
