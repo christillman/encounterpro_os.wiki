@@ -1,13 +1,53 @@
-## Release 7.2.1.2: Pulling the hair out (11 August 2023)
+## Release 7.2.1.3: Road to recovery (12 August 2023)
 
-1. 
+1. EncounterPro Utilities 1.0.5.0, issue #6
+1. Office contact information, issue #14
+1. Change all medication ordering to use formulations (Add meds, edit prescription), issue #20
+1. Fix datawindow does not have update capability, issue #21
+1. Format phone numbers, issue #22
+1. Speed up rendering of RTF area by improving efficiency
+1. Update copyright and app icon
+1. Add phone prefix area for patient editing
+1. Rejigger attachments window spacing, apply encounter filtering
+1. Instrument display script performance
 
 ### Database Changes (Mod Level 218)
 
-1.  
+1. Added basic support for export/import scripting
+1. Removed guid from o_log, added progress_seconds
+1. Update Uganda drugs, starting with Pantop-D
+1. Fill in missing dose_units
+1. Re-apply wordcap, issues #8,#9
+1. Add Lab Results folder
+1. Rework pretty name, pretty address, pretty phone to avoid Americanisms
 
 Selected commit log messages
 <pre>
+Widen country column
+Because o_Log is used in the upgrade process, we need to close out the transaction now and begin a new one
+Handle null zip, state, address2
+Don't show visible error for no formulation selected
+InputFieldNames must be invisible
+Make building upgrade script non-path specific
+Release 7.2.1.3
+Make building upgrade script non-path specific
+schema creation procs to support configuration export / import
+Release 7.2.1.3, mod level 218
+Avoid encryption in MSOLEDBSQL
+Update copyright, add 2797 runtime
+DML-218 data updates
+Release 1.0.5.0 Utilities
+Add logid and password setting (7.2.1.2)
+Bump Utilities version
+Move trigger to Triggers folder
+Improve handling of NULL inputs
+Fix for a bug I ran across in fn_epro_object_properties. Fill in the return_data_type column and make it non-nullable.
+Set varchar columns larger to avoid possibility of truncation errors during logging
+Remove TX 15 support objects
+Re-compile procedures which were found to be corrupted in original database
+Create sp_supply_missing_dose_unit procedure to fill in missing dose units when new drugs are added.
+Substitute IsNull for Coalesce
+Set background back to white
 Commit log in a transaction, if no other trans pending in server
 Select the specified formulation in set_drug, and improve error handling
 Update data source with ANSI joins
@@ -26,7 +66,7 @@ Set tabs on bottom
 Reposition command buttons so they don't overlap with tab row
 Re-import old v15 TX text control for potential use going to TX text control v28
 Update logo/picture and copyright
-Update copyright, and revert to default rich text edito
+Update copyright, and revert to default rich text editor
 Add Country_Phone_Prefix as a single value list item
 Change COALESCE to IsNull, prevents MSOLEDBSQL Command is not prepared error
 Add a small left margin to be sure it's visible on the screen
@@ -71,7 +111,6 @@ Note, this installer was rebuilt August 2, 2023. There was an error updating the
 1. Hide Dose Based on widgets (#11)
 1. UG branded drug formulation(s) not showing in application (#12)
 1. Fix view mode for report RTF window (#15)
-
 
 ### Database Changes (Mod Level 217)
 
