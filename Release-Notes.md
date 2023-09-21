@@ -1,5 +1,5 @@
 
-## Release 7.2.1.4: Somw useful RTF, please (21 September 2023)
+## Release 7.2.1.4: Some useful RTF, please (21 September 2023)
 
 1. NameCap preference when formatting names (#8,#9)
 1. Add RTF toolbar, popup menu, default view mode to Normal (#15)
