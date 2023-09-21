@@ -1,3 +1,59 @@
+
+## Release 7.2.1.4: Somw useful RTF, please (21 September 2023)
+
+1. NameCap preference when formatting names (#8,#9)
+1. Add RTF toolbar, popup menu, default view mode to Normal (#15)
+1. Fix incorrect function when choosing from treatment menu (#31)
+1. Dispense amount should be set if we are editing an existing script (#29)
+1. Revert to object for toggling sex (#27,#28)
+1. First part of changes to allow attaching videos
+
+### Database Changes (Mod Level 219)
+
+1. Add missing tables in source: p_patient_list_item, Kenya_Drugs, c_Synonym, c_Drug_Tall_Man, c_Drug_Pack, c_Drug_Formulation
+1. Update the c_Database_* tables
+1. Recompile some corrupted (unused) procedures
+
+Selected commit log messages
+<pre>
+DML changes for 7.2.1.4
+DDL changes for 7.2.1.4
+Correct the grant
+Add grant
+Allow creation of p_Attachment record for large files. Later, add code to upload the file to media server and record attachment_path.
+Check for exists before opening file
+Check NameCap preference when formatting names (#9)
+Add vertical scroll bar (#9)
+Set default view mode to Normal (#15)
+Add NameCap preference check, and use uppercase for degree except PhD (#9)
+Add NameCap preference check, make degree uppercase except PhD (#9)
+Add NameCap preference (#9)
+Switch to TXText v28 to maintain text color (#15)
+Ensure view mode is Normal when scripting, add S display_script_id and C display_command_id when displaying "Error executing sql" (#15)
+Enable the vertical scroll bar, popup menu, and toolbar (for access to zoom, primarily). Re-enable the added space at end of line for Input fields. Don't set paper height, width, or right margin. (#15)
+Dispense amount should be set if we are editing an existing script (#29)
+Add preference for RTF popup menu (#15)
+Fix incorrect function when choosing from treatment menu (#31)
+Check for NameCap preference when looking to wordcap the name (#8)
+p_patient_list_item
+Kenya_Drugs
+c_Synonym
+c_Drug_Tall_Man
+c_Drug_Pack
+c_Drug_Formulation
+Left join is more accurate
+Fix varchar type tracking for consistency in c_Database_Column
+Use ingredients when populating c_Drug_Definition
+Remove = null syntax
+Add missing permission
+Use yyyy-mm-dd date format for database
+Remove unneeded table
+Revert to object for toggling sex
+c_Actor_Address country must be nullable
+Change 'NULL' to NULL
+Take the pbls out of the git index
+</pre>
+
 ## Release 7.2.1.3: Road to recovery (12 August 2023)
 
 1. EncounterPro Utilities 1.0.5.0, issue #6
