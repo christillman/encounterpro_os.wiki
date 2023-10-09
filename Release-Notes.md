@@ -1,3 +1,24 @@
+## Release 7.2.1.5: Unbreak attachments (7 October 2023)
+
+1. Protected all Utilities calls with utilities_ok(), which also does lazy initialization now.
+1. Corrected attachments bug, by working around longstanding Powerbuilder bug which we hit when replacing Utilities calls with Powerbuilder calls.
+1. Replaced all file encoding (BinHex and Base64) Utilities calls with Powerbuilder functions.
+
+### Database Changes (Mod Level 220)
+
+1. Re-update c_Database tables after correcting duplicate name bug.
+
+Selected commit log messages
+<pre>
+Release 7.2.1.5, Mod level 220
+Utilities 1.0.6
+Don't add the name again
+IsNull apparently doesn't work with ole object
+FileRead only works with local blobs
+Implemented lazy initialization (utilities_ok) for EncounterPro utilities. Where it was being used to load the upgrade file, a conventional file read is used instead. Replaced the places where it was doing encoding conversions with HexEncode and Base64Encode powerbuilder commands.
+Add warnings for mismatched phone prefix and issuing country (#22)
+</pre>
+
 
 ## Release 7.2.1.4: Some useful RTF, please (21 September 2023)
 
