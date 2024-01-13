@@ -1,3 +1,64 @@
+## Release 7.2.1.6: Moving ahead (13 January 2024)
+
+1. Rebranded internal user-visible references "EncounterPro" and "EncounterPro_OS" to "GreenOliveEHR" except for the software license. The product name is now an application variable, making it easier to target to different products if needed.
+1. Avoid long sequence of error messages when connection is interrupted (#39)
+1. Add Edit Patient Details privilege (#37)
+1. When first opening the chart, be sure to display the default tab (#34)
+1. Lower the logging noise level (#43)
+1. Avoid unknown room type error message (#42)
+1. Added a link to the training video on the Prescription Drug page
+
+### Database Changes (Mod Level 221)
+
+1. Replaced all [text] and [image] column types with [nvarchar(max)] and [binary] to be compatible with SQL Server 2019 and future releases.
+1. Revised over 100 procedures, triggers, and views to convert joins to ANSI syntax and be compatible with SQL Server 2019 and future releases.
+1. Removed unused stored procedures which reference tables we don't have in our database e.g. u_todo*.
+
+Selected commit log messages
+<pre>
+Release 7.2.1.6, Mod level 221
+Add reminder to change project version number
+Add commit after alter tables so upgrade script can continue
+Remove ZMAX updates
+Clean up some unused leftover drug records
+Add Convenience procedure
+Drop unused procedures
+Update text and image columns to nvarchar(max) and varbinary(max)
+Create archive folder
+Add source for existing tables (most were proposed in 2019 based on formulations research)
+Comment reference to procedures which use tables not in our database
+Use ANSI syntax; remove unused procedures
+Remove unused stored proc
+Remove unused function referencing unused stored proc
+Remove functions referencing table not found in our db p_Encounter_Log
+Add existing stored proc (removed unused p_Objective_Location)
+u_Todo tables are not in our database
+Add training video link
+Ignore right-click in dw_selected
+Add product name to installer
+Icon should not include path
+Remove old misplaced project file
+Add f_unrecoverable to exit from fatal connection error and avoid long sequence of error messages (#39)
+Change EncounterPro to gnv_app.product_name
+Pull ini file and logging system initialization down from app.open
+Lower the logging noise level (#43)
+Rely on ancestor to implement dberror, don't override with similar code
+Change EncounterPro to gnv_app.product_name, push ini file and logging system initialization down into common_thread.initialize, remove unused locals
+Change EncounterPro to gnv_app.product_name
+Avoid using return in open event, might cause "Cannot assign object of type str_popup to variable of type str_popup_return"
+Remove hardcoded determination of room OK/Dirty icons, instead use database room_type bitmap values (#42)
+Avoid logging an error if handle is invalid
+When first opening the chart, be sure to display the default tab (#34)
+No current_display_encounter is expected for new clients (#43)
+Avoid error when message object has disappeared (#43)
+Remove unused locals
+Loading users is now done in u_component_security
+Add Edit Patient Details privilege (#37)
+License was missing from builds
+Make the window bigger, to allow the license text to be displayed readably.
+Avoid null references / incorrect type from PIN window
+</pre>
+
 ## Release 7.2.1.5: Unbreak attachments (7 October 2023)
 
 1. Protected all Utilities calls with utilities_ok(), which also does lazy initialization now.
