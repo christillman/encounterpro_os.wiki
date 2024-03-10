@@ -1,3 +1,41 @@
+
+
+## Release 7.2.1.7: Search my birthday (10 March 2024)
+
+1. Allow users to use dd/mm/yyyy when searching for patient DOB (#44)
+1. Fix adding attachments (#47)
+1. Stop application freeze when using compatibility 150 (#46)
+1. Suppress error message when workplan not found (#43)
+
+### Database Changes (Mod Level 222)
+
+1. Refactor fn_attribute_description to avoid driving the optimizer out of memory with so many table references, by hiding them within individual called functions. Allows compatibility 150 (SQL Server 2019) to work.
+1. Replace unquoted user_id column references with [user_id]; I have seen this particular reserved word column name break queries. (Procedures, functions, and triggers).
+
+Selected commit log messages
+<pre>
+ Release 7.2.1.7 installer
+ Need SET statements due to computed column in c_Drug_Generic
+ Remove source items referring to a jmjtech server. This does not exist in the open source version.
+ Editmask unsuitable for ddmmyyyy, change to sle (#44)
+ Release 7.2.1.7, mod level 222
+ Add Uganda Melatonin effectivity, email 17/12/2023
+ Correct error in copy SELECT
+ RETURN after picked scriptl which uses CloseWithReturn (#47)
+ Set search mask to [shortdate] for patient criteria (#44)
+ Rename files for consistency
+ Be sure to copy attributes also
+ Refactor to avoid out of memory condition when going to compatibility level 150
+ Replace unquoted user_id with [user_id]
+ Cannot insert to o_Preferences if preference_id is null (protect em_type from being null)
+ Move check for ##identity up to be more reliable
+ Suppress error message when workplan not found (#43)
+ Add reminder to change project version number
+ Add commit after alter tables so upgrade script can continue
+ Remove ZMAX updates
+</pre>
+
+
 ## Release 7.2.1.6: Moving ahead (13 January 2024)
 
 1. Rebranded internal user-visible references "EncounterPro" and "EncounterPro_OS" to "GreenOliveEHR" except for the software license. The product name is now an application variable, making it easier to target to different products if needed.
