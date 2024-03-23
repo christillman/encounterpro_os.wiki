@@ -1,5 +1,27 @@
 
 
+## Release 7.2.1.8: To the cloud and beyond (23 March 2024)
+
+1. Use DLL importer to replace OLE connection to Utilities (#6, #32)
+1. Add RecheckRows to DBPARM to prevent error seen: rows changed between retrieve and update (#48)
+1. Create a setup script for the Azure demo, and make the build scripts build a demo version on every release.
+
+### Database Changes (Mod Level 223)
+
+1. Drop encrypted procedures from the database (they were for the previous commercial version)
+
+Selected commit log messages
+<pre>
+Create a setup script for the Azure demo, and make the build scripts build a demo version on every release.
+Add help button for Demo user
+Release 7.2.1.8 mod level 223
+Use DLL importer to replace OLE connection to Utilities (#6, #32)
+Remove incorrect fix for row changed between retrieve and update problem (#48)
+Add RecheckRows to DBPARM to prevent error seen: rows changed between retrieve and update (#48)
+Refactor to avoid out of memory condition when going to compatibility level 150
+</pre>
+
+
 ## Release 7.2.1.7: Search my birthday (10 March 2024)
 
 1. Allow users to use dd/mm/yyyy when searching for patient DOB (#44)
