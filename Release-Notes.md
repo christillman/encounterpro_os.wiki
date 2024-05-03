@@ -1,4 +1,93 @@
+## Release 7.2.1.9: Prior Meds and auto client upgrade (3 May 2024)
 
+1. Arrange for the client to be self updating in the future (#51)
+1. Change system_user to original_login for Azure (#52)
+1. Prevent error from appearing after adding an observation (#50)
+1. Remove license checking code left over from EncounterPro commercial (#49)
+1. Add Prior Meds service and treatment_type, and invoke it from the small Meds area instead of Current Meds. 
+1. Move help files to installation folder. 
+1. Installation folder is now Public\Documents\GreenOlive_EHR
+1. Install as ordinary user, not admin
+1. Cache preferences in the client, eliminating constant checking for preferences in database.
+1. Disable 1997 U.S. standards checking (visit levels passed) as not applicable for Africa
+1. Set encryption when connecting to Azure and change cprsystem password to meet Azure password criteria
+1. Add build script for Azure demo 
+
+
+### Database Changes (Mod Level 224)
+
+1. Add client_link to c_Database_Status to enable automatic upgrades
+1. Refactoring meant to improve performance
+1. Remove references to external databases for compatibility with Azure Single Database
+1. Correct failure to open chart due to out-of-memory, seen when making db compatibility 150
+
+
+Selected commit log messages
+<pre>
+Cannot update o_log in release because an o_log record is pending commit
+Corrections to scripts for release (Add IF EXISTS etc)
+Remove print statements in input
+Two buttons, one to include strength (formulation) or not
+Remove prior treatment if it is clicked, no questions asked
+Depending on whether strength should be included, open either formulation dialog or dosage form list
+Pass include_strength through to control when formulation select is offered
+w_do_vitals Meds list should also be prior meds, not current
+Replace exists property (keyword) with ib_exists
+Install as ordinary user, move help files to installation directory
+Move Help files to installation folder
+Add recommended indexes to help performance
+Change chart top center meds area from current meds to prior meds
+Change Contraindication "Prescribe" to "Prescribe/Record" in case a prior med causes a contraindication warning
+Force medications to be available for prior meds
+Change CURRENT MEDICATIONS subtitle to PRESCRIBED MEDICATIONS
+Offer to add duration and formulation when picking prior medication
+Show only Prior Med treatments on Prior Medications service
+Change "Current Medications" to "Prescribed Medications"
+Check the database first, then the computer
+Eliminate needless calls to fn_specific_preference for room sorting
+Extract fn_document_wpi_for_object
+Substitute original_login for system_user
+c_Preference flags are not used or returned by this procedure. The universal_flag preference isn't applicable to EncounterPro OS
+Refactor to use more-efficient fn_document_wpi_for_object
+Fix permissions for cprsystem
+Because universal_flag is inoperative (no Epro_Updates), and the results are the same for either 'N' or 'C', simplify the logic
+Refactor fn_user_in_room, hoping to improve performance for this function which is executed every 5 seconds
+Move u_component_treatment_medication with other treatment components
+Change status like to status =
+Remove Join hints to improve performance
+Disable this function (meeting US 1997 standards for billing) as not applicable to our use case.
+Comment out references to original encounterpro servers
+Remove check of msdb database which doesn't exist in Azure
+Add cprsystem permission
+Refactor subquery to CTE, cleanup
+Correct failure to open chart due to out-of-memory, seen when making db compatibility 150
+Add prior treatment, and move commented code for past_treatment from w_trt_pick_drugs
+Add Prior Meds service and window.
+Move past_treatment code to u_component_treatment.define_treatment_xx
+Save retrieve argument, which then updated the version from 5 to 19
+Set encryption when connecting to Azure, correct legacy password
+Reload office preferences after setting new preference
+To make the database connection less chatty, cache the preferences at startup and refer to the cache rather than querying the database each time
+Remove past_treatment when opening w_trt_pick_drugs (Moved to u_component_treatment.define_treatment_xx)
+Reduce importance of check encounter context error
+Prevent null reference error
+Correct window name in message
+Add permissions to cprsystem
+Simplified utilities EPVersion
+Run the installer with the stock Run command, to allow us to quit when it is launched. Then it will be able to overwrite the client.
+Also check running filename for "Demo" to determine whether to add the help icon
+Automated client upgrades
+Add client_link for automating client upgrades
+Detect running filename, and make windows user_profile directory available
+Change location of help file to the program directory
+Don't insert a treatment type if it already exists for the observation (#50)
+Change cprsystem password to keep Azure happy
+Flag display_script_id = 0
+Create a setup script for the Azure demo, and make the build scripts build a demo version on every release.
+Add help button for Demo user
+Add demo installer script
+Add missing procs
+</pre>
 
 ## Release 7.2.1.8: To the cloud and beyond (23 March 2024)
 
