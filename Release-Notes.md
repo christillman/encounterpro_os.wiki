@@ -83,10 +83,6 @@ Change location of help file to the program directory
 Don't insert a treatment type if it already exists for the observation (#50)
 Change cprsystem password to keep Azure happy
 Flag display_script_id = 0
-Create a setup script for the Azure demo, and make the build scripts build a demo version on every release.
-Add help button for Demo user
-Add demo installer script
-Add missing procs
 </pre>
 
 ## Release 7.2.1.8: To the cloud and beyond (23 March 2024)
@@ -103,7 +99,6 @@ Selected commit log messages
 <pre>
 Create a setup script for the Azure demo, and make the build scripts build a demo version on every release.
 Add help button for Demo user
-Release 7.2.1.8 mod level 223
 Use DLL importer to replace OLE connection to Utilities (#6, #32)
 Remove incorrect fix for row changed between retrieve and update problem (#48)
 Add RecheckRows to DBPARM to prevent error seen: rows changed between retrieve and update (#48)
