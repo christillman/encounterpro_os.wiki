@@ -1,3 +1,48 @@
+## Release 7.2.2.0: Appointments and Attachments (13 June 2024)
+
+1. Change Encounter to Appointment in titles, labels, user messages, log messages (#59)
+1. Incorporate folder list into soap page, eliminate Lab results folder (#56)
+1. Use external manifest hacked per Appeon instructions to improve Windows font dpi handling on high res monitors (#61)
+1. Add will_display_results_or_progress to avoid printing treatment headers when there are no results or progress for the treatment (#58)
+1. Add preferences for progress note titles and text. (#57)
+1. Change display_progress Standard  format from grid using tabs to bold progress_type and blue text below hard left (#57)
+1. Change Encounter to Appointment in titles, labels, user messages, log messages (#59)
+
+### Database Changes (Mod Level 225)
+
+1. Add preferences for format of clinician notes (#57)
+1. Fix SQL errors in Patient Canceled display scripts (#40)
+1. Replace getdate() with get_client_datetime() (#55)
+1. Add stored procedure source for caching recent observations
+
+Selected commit log messages
+<pre>
+Release 7.2.2.0, Mod level 225
+Fix headers on function scripts
+Change Encounter to Appointment in titles, labels, user messages, log messages (#59)
+Safer version of get_client_datetime
+Add preferences for format of clinician notes (#57)
+Fix SQL errors in Patient Canceled display scripts (#40)
+Incorporate folder list into soap page, fix various UI quirks, rework w_svc_external_objects.do_source into several subroutines, eliminate Lab results folder (#56)
+Use external manifest hacked per Appeon instructions to improve Windows font dpi handling
+WIP: New attachments page (#56)
+Change to external manifest to fix Windows font dpi issues on high res monitors
+Move location.pbl to the expected place in the pbl order
+Add will_display_results_or_progress to avoid printing treatment headers when there are no results or progress for the treatment. Add preferences for progress note titles and text. (#57, #58)
+Correct text obscuring window title in w_pop_yes_no_alert
+Change display_progress Standard  format from grid using tabs to bold progress_type and blue text below hard left (#57)
+Change Encounter to Appointment in titles, labels, user messages, log messages (#59)
+Because the getdate replacement is used in defaults, it can't be changed unless the defaults are dropped first
+Change Encounter to Appointment in titles, labels, user messages, log messages
+Change font from Tahoma to SegoeUI
+Remove original setting of client_link: too soon
+Add client_link_start gnv_app instance var to make client_link structure obvious
+Replace getdate() with get_client_datetime() (#55)
+Add stored procedure source for caching recent observations
+Move li_attribute_count determination into the if statement so it isn't needlessly executed
+Cache recent observations up front, and use cache to check service secure_flag
+</pre>
+
 ## Release 7.2.1.9: Prior Meds and auto client upgrade (3 May 2024)
 
 1. Arrange for the client to be self updating in the future (#51)
