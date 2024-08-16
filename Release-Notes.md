@@ -1,4 +1,4 @@
-## Release 7.2.3.0: Appointments and Attachments (17 August 2024)
+## Release 7.2.3.0: Just look at my Display Script (17 August 2024)
 
 1. Replace IsNull to avoid silent truncation (#40)
 1. Add caching of office status to improve performance
