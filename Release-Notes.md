@@ -1,4 +1,4 @@
-## Release 7.2.2.1: Appointments and Attachments (17 June 2024)
+## Release 7.2.3.0: Appointments and Attachments (17 August 2024)
 
 1. Replace IsNull to avoid silent truncation (#40)
 1. Add caching of office status to improve performance
@@ -12,6 +12,7 @@
 ### Database Changes (Mod Level 226)
 
 1. Replace IsNull to avoid silent truncation (#40)
+1. Populate created user, populate modified_by when merging (#68)
 
 Selected commit log messages
 <pre>
