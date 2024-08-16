@@ -1,10 +1,17 @@
 ## Release 7.2.2.1: Appointments and Attachments (17 June 2024)
 
-1. 
+1. Replace IsNull to avoid silent truncation (#40)
+1. Add caching of office status to improve performance
+1. Changed default comment title from T (Title) to N (No title) (#70)
+1. Change button titles in prior meds window (#65)
+1. Removed hard coded blank line in standard progress note as it seemed to be part of the extra-line problem (#71)
+1. Revise appearance of display script editor and fixed some keyboard shortcuts (#67)
+1. Populate created user, populate modified_by when merging (#68)
+1. Refactor to use nvo_imagemanipulation, to hopefully fix jpg attachments (#69)
 
 ### Database Changes (Mod Level 226)
 
-1. 
+1. Replace IsNull to avoid silent truncation (#40)
 
 Selected commit log messages
 <pre>
@@ -15,12 +22,12 @@ Add missing images to resource file, remove incorrect files from previous builds
 Replace IsNull with CASE whenever there is a possibility the first argument is shorter length than the second, to avoid silent truncation (#40)
 Revise help file to accurately describe display style
 Use null for display style rather than bogus one (no pipes)
-(see previous commit) Tentatively removed all observation descriptions, but then used if(true) to keep it in for now. Changed default comment title from T (Title) to N (No title) (#70)
+Tentatively removed all observation descriptions, but then used if(true) to keep it in for now. Changed default comment title from T (Title) to N (No title) (#70)
 Change button titles (#65)
 Add global variables for display script debugging
 removed blank_line as it seemed to be part of the extra-line problem (#71)
 shortcut return if nothing changes
-(see previous commit) Added id numbers to step descriptions, used different icon for disabling, fixed some keyboard shortcuts (#67)
+Added id numbers to step descriptions, used different icon for disabling, fixed some keyboard shortcuts (#67)
 changed appearance
 Add display_script_id column
 Change to 7500 character check  for conservatism
@@ -30,7 +37,6 @@ Remove return -1 when it's just download failure. That should allow it to contin
 Prevent null reference on istr_menu
 Populate created user, populate modified_by when merging (#68)
 Refactor to use nvo_imagemanipulation, to fix jpg attachments (#69)
-Fix messages
 Cannot write installation log to Public\Desktop, instead go to Public\Downloads
 Fix references to GreenOlive EHR including document paths
 Remove o_log updating from upgrade_database
