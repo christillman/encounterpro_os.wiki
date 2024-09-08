@@ -3,7 +3,7 @@
 1. Add the background picture for the splash screen in the resource file
 1. Enhanced the script config treeview to include descriptive information, add visible newlines when debugging
 1. Sized the script config window so the script can be seen at the same time
-1. Suppress the observation_description when printing comments, and remove an excess newline before the comment title (#)
+1. Suppress the observation_description when printing comments, and remove an excess newline before the comment title (#70, #71)
 1. Create f_popup_return to standardise popup return handling and give more info when nulls encountered
 
 ### Database Changes (Mod Level 227)
