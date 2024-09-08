@@ -1,3 +1,53 @@
+## Release 7.2.4.0: Improved script editor (8 September 2024)
+
+1. Add the background picture for the splash screen in the resource file
+1. Enhanced the script config treeview to include descriptive information, add visible newlines when debugging
+1. Sized the script config window so the script can be seen at the same time
+1. Suppress the observation_description when printing comments, and remove an excess newline before the comment title (#)
+1. Create f_popup_return to standardise popup return handling and give more info when nulls encountered
+
+### Database Changes (Mod Level 227)
+
+1. Refactored varchar(4000) to nvarchar(max) in procedure declarations
+1. Trim observation result values when saving them to avoid extra newlines within the data
+1. Optimize caching of office_status to reduce network traffic
+
+Selected commit log messages
+<pre>
+Release 7.3.4, Mod level 227
+cast to varbinary
+Expand all children when command is selected by Ctrl-E from the script window
+Refresh the treeview after editing a node so it doesn't get lost
+Try to be more precise about the end of the footprint
+Update timezone and trim result values
+Use add_cr internally, leaving blank_lines for the user
+Suppress the observation_description when printing comments, and remove an excess newline before the comment title
+Check for null param_object, add "this." for clarity
+Make the window smaller so the script can be seen to the right. Add shortcut n key for Next key when debugging command by command.
+Add more descriptive text to the node description
+scroll_down() to see the bottom of scripts during debugging
+Add show_newlines to make newlines visible during debugging, and replace non-working clear() with replacetext("")
+Replace varchar(4000) with nvarchar(max)
+Trim result values when saving them
+Replace text data types with varchar(max) in functions and procedures (was done earlier in columns)
+Old method signature does not exist
+begin transaction earlier
+Rename close function to close_me, to avoid confusion with close event
+To avoid null references, substitute f_popup_return for popup_return = Message.PowerObjectParm.
+Prevent null reference
+Reduce severity to avoid repeated user messages
+make occurrence visible in log
+Rename close function to close_me, to avoid confusion with close event
+Reduce severity to avoid repeated user messages
+Return if picture has 0 height or width, prevent divide by zero
+Different name to distinguish button_pressed vs button_was_pressed function
+Use HALT CLOSE to stop app after connection error or unexpected null reference
+Re-import missing prescription reports
+Revise caching of office_status to use c_Table_Update
+Update bug.yml
+Remove stray parenthesis causing syntax error
+</pre>
+
 ## Release 7.2.3.0: Just look at my Display Script (17 August 2024)
 
 1. Replace IsNull to avoid silent truncation (#40)
