@@ -14,7 +14,7 @@
 
 Selected commit log messages
 <pre>
-Release 7.3.4, Mod level 227
+Release 7.2.4, Mod level 227
 cast to varbinary
 Expand all children when command is selected by Ctrl-E from the script window
 Refresh the treeview after editing a node so it doesn't get lost
