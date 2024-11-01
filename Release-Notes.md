@@ -1,3 +1,34 @@
+## Release 7.2.5.0: It's all about the drugs, man (1 November 2024)
+
+1.Pull transaction logic up when saving display script (#77)
+1. Only consult menu cache if not in config mode (#60)
+1. Add playback_log to record messages that would otherwise have been rolled back
+1. Refinements to self upgrading logic after testing (#51)
+
+### Database Changes (Mod Level 228)
+
+1. Set generic ingredient names to lower case, except where upper case is needed for proper names and acronyms
+1. Updated Tall Man list per new Australian standards, and applied to generic and brand names
+1. Added rollbacks where missing in sp_local_copy_display_script procedure (#77)
+1. In yet-to-be implemented c_Drug_Pack, added pack_ prefix to column names
+1. Corrected several drug spellings and relationships (#75)
+1. Added preferred_term column to c_Synonym and populated it to prefer the INN
+1. Referring to Australia's name modernizaton project, added many new synonyms
+
+Selected commit log messages
+<pre>
+Release 7.2.5.0, Mod level 228
+Don't reuse temp table name in same batch
+Rethink tallman functions for efficiency and correctness.
+Add pack_ prefix to c_Drug_Pack columns
+When looking for brand name synonyms, use new brand_name synonym type
+Add rollbacks in local copy procedure
+Pull transaction logic up when saving display script (#77)
+Only consult menu cache if not in config mode (#60)
+Add playback_log to record messages that would otherwise have been rolled back
+Refinements to self upgrading logic after testing (#51)
+</pre>
+
 ## Release 7.2.4.0: Improved script editor (8 September 2024)
 
 1. Add the background picture for the splash screen in the resource file
