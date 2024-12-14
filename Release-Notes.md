@@ -1,3 +1,30 @@
+## Release 7.2.6.0: Double the demo (14 December 2024)
+
+1. For the demo installation, hard code connection parameters to connect to the "free" server, then connect to the non-free public one if that fails (probably due to it being auto paused).
+1. Add gnv_app.is_demo_version variable
+1. Update the demo hint because Dr. Pat Pedia has been marked inactive in the demo database.
+
+### Database Changes (Mod Level 229)
+
+1. Replace [text] datatypes with [nvarchar](max). Created the demo with UTF8 charset, and that does not support text datatypes.
+1. Found the source for table creation was very much out of date when forced to create the database from scratch for the "free" server.
+
+Selected commit log messages
+<pre>
+Release 7.2.6.0, Mod level 229
+Public demo installer setup fixes
+Functions should always be created with the schema reference
+Missing sort_sequence column name
+Add missing permissions
+Set/Use gnv_app.is_demo_version
+Update the demo hint
+ASK is not an option for the demo
+When connecting to free server, switch to non-free one if it doesn't respond
+Synchronize source with actual tables. Move tables not supported in current GreenOlive to Extended folder. Refactor most permission grants to be on one line.
+Replace [text] with [nvarchar](max) due to "Column or parameter has type 'text' and collation 'Latin1_General_100_CI_AS_KS_SC_UTF8'. The legacy LOB types do not support UTF-8 or UTF-16 encodings. Use types varchar(max), nvarchar(max) or a collation which does not have the _SC or _UTF8 flags."
+Patient Alias already being inserted from tr_p_patient_insert, no need for update
+</pre>
+
 ## Release 7.2.5.0: It's all about the drugs, man (1 November 2024)
 
 1.Pull transaction logic up when saving display script (#77)
