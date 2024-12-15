@@ -3,6 +3,7 @@
 1. For the demo installation, hard code connection parameters to connect to the "free" server, then connect to the non-free public one if that fails (probably due to it being auto paused).
 1. Add gnv_app.is_demo_version variable
 1. Update the demo hint because Dr. Pat Pedia has been marked inactive in the demo database.
+1. In this release, Utilities has been moved from a separate installer to copying the DLLs into C:\Users\Public\Documents\Utilities.
 
 ### Database Changes (Mod Level 229)
 
