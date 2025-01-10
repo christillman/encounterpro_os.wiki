@@ -1,3 +1,48 @@
+## Release 7.2.7.0: Drat that flicker (11 January 2025)
+
+1. Prevent disappearance of office page during refresh update (#78)
+1. Prevent error in selectionchanging event when first starting app
+1. Better determination of is_demo_version
+
+
+### Database Changes (Mod Level 230)
+
+1. Revise objects using @@ROWCOUNT after SELECT, because this doesn't work as the code expected. @@ROWCOUNT is not changed after a SELECT which does not populate any variables.
+1. Remove unused and superceded functions and procedures, and remove some to Extended or Uncommitted folder
+1. Stop trigger recursion errors on p_patient
+1. Correct refactoring error from Feb 2024 causing approved_by, ordered_by, ordered_for, completed_by user type attributes to be missed (would have returned the userid value instead from 7.2.1.7 thru 7.2.6.0)
+1. Refactor fn_age_range_compare as inline tvf, avoiding unnecessary querying of age_range table. Also needed because the @@ROWCOUNT function doesn't = 1 for a valid id, unless the row is already in the cache; causing a NULL return
+
+
+Selected commit log messages
+<pre>
+Release 7.2.7.0, mod level 230
+Ensure fn_ calls use dbo.prefix
+Revert use of CURRENT_DATE, only available in Azure. But use getdate() in lieu of get_client_datetime for efficiency when truncating to DAY anyway.
+More efficient method for date truncate https://kendralittle.com/2011/01/06/daterounding/
+Retrieve working jmj_log_performance procedure from Extended folder
+Prevent disappearance of office page during refresh update (#78)
+Prevent error in selectionchanging event when first starting app
+Make main menu visible for developers
+Retrieve working jmj_log_performance procedure from Extended folder
+Use CURRENT_DATE to optimize
+No need to copy to separate demo app folder, control with installer setup instead
+Revise objects using @@ROWCOUNT after SELECT, because this doesn't work as the code expected. @@ROWCOUNT is not changed after a SELECT which does not populate any variables.
+Remove unused and superceded functions and procedures, and remove some to Extended or  Uncommitted folder
+Hard code Uganda time to see if it improves efficiency
+Remove some unused db procedure calls, be sure the cprsystem password is the new one for the demo database, even in dev env
+Stop trigger recursion errors on p_patient
+Inline fn_patient_object_document_status for efficiency
+Correct refactoring error from Feb 2024 causing approved_by, ordered_by, ordered_for, completed_by user type attributes to be missed (would have returned the userid value instead from 7.2.1.7 thru 7.2.6.0)
+Refactor fn_age_range_compare as inline tvf, avoiding query of age_range table. Also needed because the @@ROWCOUNT function doesn't = 1 for a valid id, unless the row is already in the cache; causing a NULL return
+Improvements to demo scripts
+Better determination of is_demo_version
+Remove commented replaced code
+Move attachments, utilities and help files to Public\Documents. Release 229 7.2.6.0
+Improvements to demo scripts
+More db fixups with second run of demo creation
+</pre>
+
 ## Release 7.2.6.0: Double the demo (14 December 2024)
 
 1. For the demo installation, hard code connection parameters to connect to the "free" server, then connect to the non-free public one if that fails (probably due to it being auto paused).
