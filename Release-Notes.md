@@ -1,3 +1,21 @@
+## Release 7.2.8.0: Unbreak Get Patient (20 January 2025)
+
+1. Fix regression which caused disability of Get Patient button (#82)
+1. Fix regression which caused no such workplan messages in utilities and configuration pages (#83)
+1. Also look for install package in C:\Users\Public\Documents\Attachments
+
+### Database Changes (Mod Level 231)
+
+1. Regression fix was to ensure non-nullable columns are used for null checks in lieu of @@rowcount
+
+Selected commit log messages
+<pre>
+Release 7.2.8.0, mod level 231
+Ensure non-nullable columns are used when checking target variables for NULL in lieu of @@rowcount
+Reduce log noise
+Installer needs to be admin level to create attachments share
+</pre>
+
 ## Release 7.2.7.0: Drat that flicker (11 January 2025)
 
 1. Prevent disappearance of office page during refresh update (#78)
