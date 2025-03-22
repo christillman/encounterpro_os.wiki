@@ -1,3 +1,34 @@
+## Release 7.2.9.0: Regression cleanup (20 January 2025)
+
+1. Wrong type assigned for global (#86)
+1. Fix patient name regression from 7.2.6 (#90)
+1. Prevent errors and freeze from script config window (#89)
+
+### Database Changes (Mod Level 232)
+
+1. Revert fn_immunization_next_dose_date (#85)
+1. Add debug logging for #87
+
+Selected commit log messages
+<pre>
+Release 7.2.9.0, Mod level 232
+Add debug logging for #87
+Revert fn_immunization_next_dose_date (#85)
+Add MSOLEDBSQ in installer
+Add patient_documents (#90)
+Null protection on exit
+Use f_popup_return
+Provide object reference
+Add local and shortcut return (#89)
+Add timeout to allow connection and warmup time, use demo link for is_demo app
+Use splash window again, to allow for time to connect to primary Azure serverand warm it up
+Improve popup_return error message
+Wrong type assigned for global (#86)
+Fix patient name regression from 7.2.6 (#90)
+Prevent errors and freeze from script config window (#89)
+Move retrieve to open, the day and patient won't change for refresh
+</pre>
+
 ## Release 7.2.8.0: Unbreak Get Patient (20 January 2025)
 
 1. Fix regression which caused disability of Get Patient button (#82)
