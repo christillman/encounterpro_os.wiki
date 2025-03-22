@@ -1,4 +1,4 @@
-## Release 7.2.9.0: Regression cleanup (20 January 2025)
+## Release 7.2.9.0: Regression cleanup (22 March 2025)
 
 1. Wrong type assigned for global (#86)
 1. Fix patient name regression from 7.2.6 (#90)
