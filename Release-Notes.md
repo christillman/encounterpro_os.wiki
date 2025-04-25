@@ -1,3 +1,37 @@
+
+## Release 7.3.0: Friendly network messages (25 April 2025)
+
+1. Add update of modified_by when merging patients (#68), correct error during merge (#88)
+1. Change message text to Bold and background to mint, to make the message more readable
+1. Substitute a friendlier message for all network errors
+1. Fix the non-working Color button in the Role definition dialog
+1. Add the MSOLEDB installer to the regular installation
+1. Introduce a delay function when connecting to the demo, to make it more likely to use the free server
+
+### Database Changes (Mod Level 233)
+
+1. Correct syntax error causing new observations unable to be added (#92)
+1. Check for preset value rather than NULL if nullable column or value is involved (#91)
+
+Selected commit log messages
+<pre>
+Refactor with f_popup_return
+Remove unused locals
+Change text to Bold and background to mint, to make the message more readable
+Display friendlier message for all network errors
+Fix the Color button as indicated by the log error ":Error accessing external object property color at line 1 in clicked event of object st_color of w_role_definition"
+Mistakenly added declaration into parameter list in Release 7.2.8, causing this procedure to be non functional
+Check for preset value rather than NULL if nullable column or value is involved (#91)
+Add update of modified_by when merging (#68), correct error during merge (#88)
+Revert to cpr as default
+Correct copyright date
+Correct source folder for demo installer. Remove any existing EncounterPro.ini for the demo (does not require an ini file).
+Add the MSOLEDB installer to the regular installation (was already included in the demo).
+Add logging of attempts to connect and 10-second delay between attempts for demo server
+Remove SOAP client and dependent EPIE objects; if needed to re-implement, will use RESTful web service / Azure
+Add loop to attempt free demo server for 3 minutes before failing to demo1
+</pre>
+
 ## Release 7.2.9.0: Regression cleanup (22 March 2025)
 
 1. Wrong type assigned for global (#86)
