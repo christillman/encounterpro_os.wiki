@@ -1,4 +1,52 @@
 
+## Release 7.3.1: Lab test result ranges (9 November 2025)
+
+1. Upgrade Powerbuilder to 2022R3 in order to access the most recent RTF editor which implements tables
+1. Implement tables in the lab grid format output code
+1. Remove the Who column, but leave a note at the bottom about who performed the test
+1. Add unit column to lab format table
+1. Fix the Print and Setup button placement on w_encounterpro_report
+
+### Database Changes (Mod Level 234)
+
+1. Add result ranges and associated data for the NZ series of lab tests
+1. Widen unit_id, result_unit, age_range_category columns in results_range table
+1. Add unit_ids for new units encountered in lab result ranges
+1. Widen user id columns throughout, including modified_by etc, to allow Windows domain users and Azure Entra Ids to be used
+1. Ensure workplan 0 is present
+
+Selected commit log messages
+<pre>
+Fix indentation
+Import 2022R3 pbdpm.pbx to new pbdom.pbd in client folder
+Release 7.3.1, mod level 234
+Upgrade to Powerbuilder 2022R3
+Import lab reference tests and related records
+Insert default group id
+Move to Powerbuilder version 2022R3 and new version of RTF plugin
+Add unit column to results grid
+Add unit field
+Remain compatible with PB 2022R3
+Change grid procedure to take advantage of table objects in new RTF plugin version
+Move to Powerbuilder version 2022R3 and new version of RTF plugin
+Replace CURRENT DATE syntax
+Widen result_unit column
+Widen unit_id, add detail column
+Widen age_range_category
+Ensure the workplan 0 is present
+Revise the logic to match the comment
+Widen user id columns
+Add insane IACCEPTMSOLEDBSQLLICENSETERMS=YES
+Improve error message
+Avoid null pointer exception after logging out
+Null pointer can occur when logging out; don't alert the user
+Refactor to use f_popup_return
+Avoid null pointer exception after logging out
+Fix the button placement so the Print and Setup buttons are not partly hidden
+Update bug.yml
+Copy the artifacts to the Demo build folder after building
+</pre>
+
 ## Release 7.3.0: Friendly network messages (25 April 2025)
 
 1. Add update of modified_by when merging patients (#68), correct error during merge (#88)
