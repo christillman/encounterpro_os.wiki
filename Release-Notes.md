@@ -1,4 +1,31 @@
 
+## Release 7.3.2: Rwanda drug valid_in additions (18 January 2026)
+
+1. Change default attachments share to C:\Users\Public\Documents\Attachments
+1. Prefer result range from c_Observation_Result_Range in patient results
+
+### Database Changes (Mod Level 234)
+
+1. Added 'rw;' to valid_in for generic and brand-name drugs on Rwanda's register which are already in the database from RxNorm, Kenya or Uganda additions
+1. Added brand names for generic formulations already in the database, where the brand on Rwanda's register differed from previous brands.
+1. Corrected handling of synonym lookup in v_drug_search to prevent nulls when preferred_term is not populated
+
+Selected commit log messages
+<pre>
+Release 7.3.2, Mod level 235
+Correct bug preventing population of dose_unit and dosage_form columns in c_Package
+Replace MessageBox with logged visible message
+Widen result_unit and updated_by columns to follow db changes
+Search using synonym term if preferred_term is absent
+Set is_generic when adding to c_Drug_Definition
+Utility functions when incorporating drugs from outside sources
+Add optional ordering column
+Prefer result range from c_Observation_Result_Range in patient results
+Searches should return results for any of term, alternate, or preferred_term from c_Synonym for drug_ingredient
+Created new pbl to hold pbdom.pbx, changed path to attachments folder
+Change attachments share to C:\Users\Public\Documents\Attachments
+</pre>
+
 ## Release 7.3.1: Lab test result ranges (9 November 2025)
 
 1. Upgrade Powerbuilder to 2022R3 in order to access the most recent RTF editor which implements tables
@@ -20,6 +47,7 @@ Selected commit log messages
 Fix indentation
 Import 2022R3 pbdpm.pbx to new pbdom.pbd in client folder
 Release 7.3.1, mod level 234
+Change to Runtime 22.2.0.3441 2022R3
 Upgrade to Powerbuilder 2022R3
 Import lab reference tests and related records
 Insert default group id
